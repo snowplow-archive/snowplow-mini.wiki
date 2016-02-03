@@ -43,7 +43,15 @@ To view the data in Kibana, navigate in your browser to the public DNS for Snowp
 
 Once you've loaded Kibana you should be able to view the data via the discover interface:
 
-![kibana-discover-ui][kibana-discover-pic]
+![kibana-discover-ui][kibana-discover-pic1]
+
+This is the Kibana Discover UI. You can view the number of events recorded over time on the histogram at the top. By selecting one of the bars you can zoom into just those events:
+
+![kibana-discover-ui-zoom-in-on-bar][kibana-discover-pic2]
+
+You can then inspect the individual event data in the UI below:
+
+
 
 
 
@@ -54,4 +62,6 @@ Once you've loaded Kibana you should be able to view the data via the discover i
 
 [snowplow-mini-bintray-link]: 
 [example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
-[kibana-discover-pic]: 
+[kibana-discover-pic1]: img/quickstart-view-data-in-kibana.png
+[kibana-discover-pic2]: img/quickstart-view-data-in-kibana2.png
+[kibana-discover-pic3]: img/quickstart-view-data-in-kibana3.png
