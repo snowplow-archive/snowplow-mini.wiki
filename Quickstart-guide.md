@@ -48,20 +48,20 @@ Once you have setup Redshift, try sending some additional data to Snowplow-mini,
 
 If you want to define your own events and entities, you'll need to setup [Iglu] [iglu server].
 
-1. Setup Iglu static server as documented [here] [iglu-setup]
-2. Add the URL of your Iglu server in the UI
+1. Create your Iglu server using [this setup script] [iglu-setup-script]
+2. Add the two bucket names (one for the schemas and one for the jsonpaths 
 
-We recommend creating a Github repo for your schemas to live on, based on [this example event dictionary] [example-event-dictionary].
+We recommend creating a Github repo for your schemas to live on, based on [this example event dictionary] [example-event-dictionary]. To do that:
 
-1. Fork the example event dictionary
-2. Update the README so that it points at your Iglu server (for schemas and jsonpaths)
-
-Follow the instructions in the [README][example-event-dictionary-readme] to create your first schema.
-
+1. Create a new Github repo called e.g. `my-company-name-event-dictionary`
+2. Copy [this subfolder][event-dictionary-subfolder] into the new repo
+3. Follow the instructions in the [README] to create and publish your own schemas
 
 
 
-[iglu]: 
-[iglu-setup]: 
-[example-event-dictionary]: 
-[[example-event-dictionary-readme]: 
+
+
+[event-dictionary-subfolder]: https://github.com/snowplow/snowplow-mini/tree/master/resources/event-dictionary
+[example-event-dictionary-readme]: https://github.com/snowplow/snowplow-mini/blob/master/resources/event-dictionary/README.md
+[iglu]: https://github.com/snowplow/iglu
+[iglu-setup-script]:
