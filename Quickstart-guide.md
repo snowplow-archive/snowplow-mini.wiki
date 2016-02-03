@@ -1,6 +1,6 @@
 # Getting started with snowplow mini
 
-## 1. Install snowplow-mini
+## 1. Install Snowplow-mini
 
 Snowplow-mini is available as a docker image. The simplest way to run it is via the EC2-container service.
 
@@ -12,7 +12,7 @@ To do that:
 
 ## 2. Send some events to Snowplow-mini
 
-Now that snowplow-mini is up and running, you can ping some events at it!
+Now that Snowplow-mini is up and running, you can ping some events at it!
 
 The collector URL is the public DNS with the port specified e.g.
 
@@ -35,14 +35,14 @@ Add instructions on switching the view in Kibana between good and bad data (once
 
 Most Snowplow users will want to load their event-level data into Redshift. To do this, you'll need to:
 
-1. Create a bucket on S3 for snowplow-mini
+1. Create a bucket on S3 for Snowplow-mini
 2. Setup a Redshift cluster
 3. Create a set of user credentials for Snowplow mini
 4. Create the required Snowplow tables. Please ensure that all the tables are owned by the user created in step (3) e.g. `ALTER TABLE my_new_table OWNER TO my_new_user;`
-5. Add the IP of snowplow-mini to your Redshift whitelist
+5. Add the IP of Snowplow-mini to your Redshift whitelist
 6. Enter the required details (AWS access key, secret key, redshift host, port, database name, username, password and schema name) via the setup UI
 
-Once you have setup Redshift, try sending some additional data to snowplow-mini, and then inspect the data in Redshift. We recommend starting with the `atomic.events` table.
+Once you have setup Redshift, try sending some additional data to Snowplow-mini, and then inspect the data in Redshift. We recommend starting with the `atomic.events` table.
 
 ## 5. Setting up your own Iglu server
 
