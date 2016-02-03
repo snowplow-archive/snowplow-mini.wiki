@@ -51,7 +51,7 @@ This is the Kibana Discover UI. You can view the number of events recorded over 
 
 You can then inspect the individual event data in the UI below:
 
-
+![kibana-discover-ui-zoom-in-on-bar][kibana-discover-pic3]
 
 
 
@@ -63,5 +63,5 @@ You can then inspect the individual event data in the UI below:
 [snowplow-mini-bintray-link]: 
 [example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
 [kibana-discover-pic1]: img/quickstart-view-data-in-kibana.png
-[kibana-discover-pic2]: img/quickstart-view-data-in-kibana2.png
-[kibana-discover-pic3]: img/quickstart-view-data-in-kibana3.png
+[kibana-discover-pic2]: img/quickstart-view-data-in-kibana-2.png
+[kibana-discover-pic3]: img/quickstart-view-data-in-kibana-3.png
