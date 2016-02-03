@@ -53,8 +53,15 @@ You can then inspect the individual event data in the UI below:
 
 ![kibana-discover-ui-zoom-in-on-bar][kibana-discover-pic3]
 
+## 4. Next steps
 
+### 4.1 Try sending events from other places
 
+Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to your Snowplow-mini public DNS with the 8080 port explicitly specified (`:8080`).
+
+### 4.2 Setup Snowplow proper...
+
+...and start recording events at scale.
 
 
 
