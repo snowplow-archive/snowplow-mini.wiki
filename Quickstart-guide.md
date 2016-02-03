@@ -27,11 +27,7 @@ An easy way to quickly send a few test events is to use our example web page.
 3. Load the html file in your browser and click some buttons to send some events!
 4. In a separate tab navigate to Kibana - this can be found on  navigate to Kibana to view the data landing in Snowplow
 
-## 3. Checking good and bad data
-
-Add instructions on switching the view in Kibana between good and bad data (once v2 becomes available)
-
-## 4. Setting up Redshift
+## 3. Setting up Redshift
 
 Most Snowplow users will want to load their event-level data into Redshift. To do this, you'll need to:
 
@@ -40,7 +36,7 @@ Most Snowplow users will want to load their event-level data into Redshift. To d
 3. Create a set of user credentials for Snowplow mini
 4. Create the required Snowplow tables. Please ensure that all the tables are owned by the user created in step (3) e.g. `ALTER TABLE my_new_table OWNER TO my_new_user;`
 5. Add the IP of Snowplow-mini to your Redshift whitelist
-6. Enter the required details (AWS access key, secret key, redshift host, port, database name, username, password and schema name) via the setup UI
+6. Enter the required details (AWS access key, secret key, redshift host, port, database name, username, password and schema name) via the setup bash script
 
 Once you have setup Redshift, try sending some additional data to Snowplow-mini, and then inspect the data in Redshift. We recommend starting with the `atomic.events` table.
 
