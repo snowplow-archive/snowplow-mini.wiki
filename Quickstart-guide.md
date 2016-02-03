@@ -43,7 +43,7 @@ To view the data in Kibana, navigate in your browser to the public DNS for Snowp
 
 
 
-## 4. Setting up Redshift
+## 4. Setup Redshift
 
 Most Snowplow users will want to load their event-level data into Redshift. To do this, you'll need to:
 
