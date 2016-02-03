@@ -27,11 +27,11 @@ An easy way to quickly send a few test events is to use our example web page.
 3. Load the html file in your browser and click some buttons to send some events!
 4. In a separate tab navigate to Kibana - this can be found on  navigate to Kibana to view the data landing in Snowplow
 
-## Checking good and bad data
+## 3. Checking good and bad data
 
 Add instructions on switching the view in Kibana between good and bad data (once v2 becomes available)
 
-## Setting up Redshift
+## 4. Setting up Redshift
 
 Most Snowplow users will want to load their event-level data into Redshift. To do this, you'll need to:
 
@@ -42,7 +42,9 @@ Most Snowplow users will want to load their event-level data into Redshift. To d
 5. Add the IP of snowplow-mini to your Redshift whitelist
 6. Enter the required details (AWS access key, secret key, redshift host, port, database name, username, password and schema name) via the setup UI
 
-## Setting up your own Iglu server
+Once you have setup Redshift, try sending some additional data to snowplow-mini, and then inspect the data in Redshift. We recommend starting with the `atomic.events` table.
+
+## 5. Setting up your own Iglu server
 
 If you want to define your own events and entities, you'll need to setup [Iglu] [iglu server].
 
