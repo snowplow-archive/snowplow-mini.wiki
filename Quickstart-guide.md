@@ -25,36 +25,27 @@ And scroll down to view the public DNS:
 The collector URL is the public DNS with the port specified e.g.
 
 ```
-elastic-container-dns.amazonaws.com:8080
+elastic-container-dns.amazonaws.com
 ```
 
 An easy way to quickly send a few test events is to use our example web page.
 
-1. Download the example web page locally
-2. Update the both places in the example web page where it says `{{ insert collector URL here }}` argument to the collector URL identified above
+1. Download the [example web page][example-web-page] locally
+2. Update the both places in the example web page where it says `{{ insert collector URL here }}` argument to the collector URL. This is the same as the public DNS for Snowplow-mini, but you need to add `:8080` onto the end of it. (The port that the Snowplow-mini collector can be found on.)
 3. Load the html file in your browser and click some buttons to send some events!
-4. In a separate tab navigate to Kibana - this can be found on  navigate to Kibana to view the data landing in Snowplow
+4. Click on the buttons / link to trigger different events
 
 ## 3. View the data in Kibana
 
 Data sent to Snowplow-mini will be processed and loaded into Kibana in real-time.
 
-To view the data in Kibana, navigate in your browser to the public DNS for Snowplow-mini and add port 5601:
+To view the data in Kibana, navigate in your browser to the public DNS for Snowplow-mini and add port 5601 e.g. `elastic-container-dns.amazonaws.com:5601`
+
+Once you've loaded Kibana you should be able to view the data via the discover interface:
+
+![kibana-discover-ui][kibana-discover-pic]
 
 
-
-## 4. Setup Redshift
-
-Most Snowplow users will want to load their event-level data into Redshift. To do this, you'll need to:
-
-1. Create a bucket on S3 for Snowplow-mini
-2. Setup a Redshift cluster
-3. Create a set of user credentials for Snowplow mini
-4. Create the required Snowplow tables. Please ensure that all the tables are owned by the user created in step (3) e.g. `ALTER TABLE my_new_table OWNER TO my_new_user;`
-5. Add the IP of Snowplow-mini to your Redshift whitelist
-6. Enter the required details (AWS access key, secret key, redshift host, port, database name, username, password and schema name) via the setup bash script
-
-Once you have setup Redshift, try sending some additional data to Snowplow-mini, and then inspect the data in Redshift. We recommend starting with the `atomic.events` table.
 
 
 
@@ -62,3 +53,5 @@ Once you have setup Redshift, try sending some additional data to Snowplow-mini,
 
 
 [snowplow-mini-bintray-link]: 
+[example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
+[kibana-discover-pic]: 
