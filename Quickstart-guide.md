@@ -6,13 +6,21 @@ Snowplow-mini is available as a docker image. The simplest way to run it is via 
 
 To do that:
 
-1. Grab the image from bintray
+1. Grab the image from bintray (link [here][snowplow-mini-bintray-link])
 2. Upload to EC2 Container Service
 3. Grab the public DNS from the EC2 Container Service
 
 ## 2. Send some events to Snowplow-mini
 
 Now that Snowplow-mini is up and running, you can ping some events at it!
+
+First, we need to grab the public DNS for snowplow-mini. This can be fetched directly from the EC2 container service UI.
+
+In the UI, select the application:
+
+And scroll down to view the public DNS:
+
+
 
 The collector URL is the public DNS with the port specified e.g.
 
@@ -23,11 +31,19 @@ elastic-container-dns.amazonaws.com:8080
 An easy way to quickly send a few test events is to use our example web page.
 
 1. Download the example web page locally
-2. Update the both places in the example web page where it says `{{ {{ insert collector URL here }} }}` argument to the collector URL identified above
+2. Update the both places in the example web page where it says `{{ insert collector URL here }}` argument to the collector URL identified above
 3. Load the html file in your browser and click some buttons to send some events!
 4. In a separate tab navigate to Kibana - this can be found on  navigate to Kibana to view the data landing in Snowplow
 
-## 3. Setting up Redshift
+## 3. View the data in Kibana
+
+Data sent to Snowplow-mini will be processed and loaded into Kibana in real-time.
+
+To view the data in Kibana, navigate in your browser to the public DNS for Snowplow-mini and add port 5601:
+
+
+
+## 4. Setting up Redshift
 
 Most Snowplow users will want to load their event-level data into Redshift. To do this, you'll need to:
 
@@ -56,7 +72,7 @@ We recommend creating a Github repo for your schemas to live on, based on [this 
 
 
 
-
+[snowplow-mini-bintray-link]: 
 [event-dictionary-subfolder]: https://github.com/snowplow/snowplow-mini/tree/master/resources/event-dictionary
 [example-event-dictionary-readme]: https://github.com/snowplow/snowplow-mini/blob/master/resources/event-dictionary/README.md
 [iglu]: https://github.com/snowplow/iglu
