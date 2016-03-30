@@ -1,7 +1,5 @@
 # Getting started with snowplow mini
 
-# Deploy SnowplowMini onto an EC2 instance
-
 Snowplow-Mini is available as an AMI in the following regions:
 
 - us-east-1,
