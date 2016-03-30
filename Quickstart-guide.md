@@ -80,18 +80,6 @@ To check that SnowplowMini is running properly:
 
 Now that Snowplow-mini is up and running, you can ping some events at it!
 
-First, we need to grab the public DNS for snowplow-mini. This can be fetched directly from the EC2 container service UI.
-
-In the UI, select the application:
-
-And scroll down to view the public DNS:
-
-The collector URL is the public DNS with the port specified e.g.
-
-```
-elastic-container-dns.amazonaws.com
-```
-
 An easy way to quickly send a few test events is to use our example web page.
 
 1. Download the [example web page][example-web-page] locally
