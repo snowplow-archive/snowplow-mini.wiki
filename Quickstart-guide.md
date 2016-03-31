@@ -145,6 +145,10 @@ To check that Snowplow Mini is running properly:
   - Then run: `curl http://localhost:9200/good/good/_count`
     - You should see a count of 1.
 
+To understand the flow of data please refer to the following diagram:
+
+![snowplow-mini-topology][snowplow-mini-topology]
+
 [Back to top](#top)
 
 <a name="send-some-events" />
@@ -209,6 +213,7 @@ Now you can instrument any other Snowplow tracker - just make sure to set the co
 [Back to top](#top)
 
 [example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
+[snowplow-mini-topology]: img/snowplow-mini-topology.jpg
 [kibana-discover-pic1]: img/quickstart-view-data-in-kibana.png
 [kibana-discover-pic2]: img/quickstart-view-data-in-kibana-2.png
 [kibana-discover-pic3]: img/quickstart-view-data-in-kibana-3.png
