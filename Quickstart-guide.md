@@ -52,11 +52,18 @@ Select the `Create Security Group` button and fill in the name, description and 
 
 You will then need to add the following InBound rules:
 
-* Scala Stream Collector: `Custom TCP Rule | Port Range (8080)` and CIDR range `0.0.0.0/0`
-  - Should be able to send events from anywhere.
-* Elasticsearch: `Custom TCP Rule | Port Range (9200)` and CIDR range `{{ YOUR IP HERE }}/32`
-* Kibana UI: `Custom TCP Rule | Port Range (5601)` and CIDR range `{{ YOUR IP HERE }}/32`
-* Iglu Server: `Custom TCP Rule | Port Range (8081)` and CIDR range `{{ YOUR IP HERE }}/32`
+* Scala Stream Collector: 
+  - Custom TCP Rule | Port Range (8080) 
+  - CIDR range `0.0.0.0/0`
+* Elasticsearch: 
+  - Custom TCP Rule | Port Range (9200)
+  - CIDR range `{{ YOUR IP HERE }}/32`
+* Kibana UI: 
+  - Custom TCP Rule | Port Range (5601)
+  - CIDR range `{{ YOUR IP HERE }}/32`
+* Iglu Server: 
+  - Custom TCP Rule | Port Range (8081)
+  - CIDR range `{{ YOUR IP HERE }}/32`
 
 You __should also__ add an `SSH` rule to allow you to get onto the box for debugging purposes.
 
