@@ -11,6 +11,7 @@ This page refers to version 0.2.0 of Snowplow Mini.
   - 2.1 [Security Group](#security-group)
   - 2.2 [Launch the server](#launch-the-server)
   - 2.3 [Testing](#testing)
+  - 2.4 [Iglu Server usage](#iglu-server-usage)
 - 3. [Send some events](#send-some-events)
 - 4. [View data in Kibana](#view-in-kibana)
 - 5. [Next steps](#next-steps)
@@ -35,6 +36,18 @@ This service is available as an EC2 image within the AWS Marketplace in the foll
 - ap-northeast-1
 - ap-southeast-2
 - sa-east-1
+
+The software stack installed:
+
+* Snowplow Stream Collector 0.6.0
+* Snowplow Stream Enrich 0.7.0
+* Snowplow Elasticsearch Sink 0.5.0
+* Snowplow Iglu Server 0.2.0
+* Elasticsearch 1.4
+* Kibana 4.0.1
+* Postgresql 9.5
+
+Note: All services are configured to start automatically so everything should happily survive restarts/shutdowns.
 
 [Back to top](#top)
 
@@ -148,6 +161,30 @@ To check that Snowplow Mini is running properly:
 To understand the flow of data please refer to the following diagram:
 
 ![snowplow-mini-topology][snowplow-mini-topology]
+
+[Back to top](#top)
+
+<a name="iglu-server-usage" />
+### 2.4 Iglu Server usage
+
+To test and send non-standard Snowplow events such as your own custom-contexts and unstructured events you will need to load them into the Iglu Server.
+
+1. Get a local copy of your Iglu repository which contains your schemas.
+  - This should be modelled after [this folder](https://github.com/snowplow/iglu-central/tree/master/schemas)
+2. Grab a copy of the `iglu_server_upload.sh` script from the Snowplow Mini repository [here](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/scripts/iglu_server_upload.sh)
+  - `wget https://raw.githubusercontent.com/snowplow/snowplow-mini/master/scripts/iglu_server_upload.sh && chmod +x iglu_server_upload.sh`
+3. Run the script with the following input:
+  - The Host address of the Iglu Server: `http://< the public ip>:8081`
+  - The Super API Key you created in step 2.2.3
+  - The path to your schemas
+
+For example to load the `iglu-central` repository into the Iglu Server:
+
+```bash
+$host ./iglu_server_upload.sh http://< the public ip>:8081 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce ./iglu-central/schemas
+```
+
+Note: this example assumes the `iglu-central` repository has been cloned in the same directory as the bash file.
 
 [Back to top](#top)
 
