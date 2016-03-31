@@ -199,7 +199,6 @@ Now you can instrument any other Snowplow tracker - just make sure to set the co
 
 [Back to top](#top)
 
-[snowplow-mini-bintray-link]: 
 [example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
 [kibana-discover-pic1]: img/quickstart-view-data-in-kibana.png
 [kibana-discover-pic2]: img/quickstart-view-data-in-kibana-2.png
