@@ -41,6 +41,8 @@ This service is available as an EC2 image within the AWS Marketplace in the foll
 <a name="setup" />
 ## 2. Setup
 
+All setup for Snowplow Mini is done within the AWS Console and will incur small amounts of running costs, depending on the size of the EC2 instance you select.
+
 [Back to top](#top)
 
 <a name="security-group" />
