@@ -1,72 +1,122 @@
-# Getting started with snowplow mini
+<a name="top" />
 
-Snowplow-Mini is available as an AMI in the following regions:
+# Getting started with Snowplow Mini
 
-- us-east-1,
-- us-west-2,
-- us-west-1,
-- eu-central-1,
-- eu-west-1,
-- ap-southeast-1,
-- ap-northeast-1,
-- ap-southeast-2,
+This page refers to version 0.2.0 of Snowplow Mini.
+
+## Contents
+
+- 1. [Overview](#overview)
+- 2. [Setup](#setup)
+  - 2.1 [Security Group](#security-group)
+  - 2.2 [Launch the server](#launch-the-server)
+  - 2.3 [Testing](#testing)
+- 3. [Send some events](#send-some-events)
+- 4. [View data in Kibana](#view-in-kibana)
+- 5. [Next steps](#next-steps)
+
+<a name="overview" />
+## 1. Overview
+
+Snowplow Mini is, in essence, the Snowplow real time stack inside of a single image. It is an easily-deployable, single instance version of Snowplow that serves three use cases:
+
+1. Giving a Snowplow consumer (e.g. an analyst / data team / marketing team) a way to quickly understand what Snowplow "does" i.e. what you put it at one end and take out of the other
+2. Giving developers new to Snowplow an easy way to start with Snowplow and understand how the different pieces fit together
+3. Giving people running Snowplow a quick way to debug tracker updates (because they can)
+
+This service is available as an EC2 image within the AWS Marketplace in the following regions:
+
+- us-east-1
+- us-west-2
+- us-west-1
+- eu-central-1
+- eu-west-1
+- ap-southeast-1
+- ap-northeast-1
+- ap-southeast-2
 - sa-east-1
 
-## 1. Create a Security Group
+[Back to top](#top)
+
+<a name="setup" />
+## 2. Setup
+
+[Back to top](#top)
+
+<a name="security-group" />
+### 2.1 Security Group
 
 In the EC2 Console UI select `Security Groups` from the panel on the left.
 
 Select the `Create Security Group` button and fill in the name, description and what VPC you want to attach it to.
 
-You will then need to add the following InBound rules with either `0.0.0./0` as the source or something more restrictive:
+You will then need to add the following InBound rules:
 
-* Scala Stream Collector: `Custom TCP Rule | Port Range (8080)`
-* Elasticsearch: `Custom TCP Rule | Port Range (9200)`
-* Kibana UI: `Custom TCP Rule | Port Range (5601)`
+* Scala Stream Collector: `Custom TCP Rule | Port Range (8080)` and CIDR range `0.0.0.0/0`
+  - Should be able to send events from anywhere.
+* Elasticsearch: `Custom TCP Rule | Port Range (9200)` and CIDR range `{{ YOUR IP HERE }}/32`
+* Kibana UI: `Custom TCP Rule | Port Range (5601)` and CIDR range `{{ YOUR IP HERE }}/32`
+* Iglu Server: `Custom TCP Rule | Port Range (8081)` and CIDR range `{{ YOUR IP HERE }}/32`
 
-You should also add an `SSH` rule to allow you to get onto the box for debugging purposes.
+You __should also__ add an `SSH` rule to allow you to get onto the box for debugging purposes.
 
 For OutBound you can leave the default to allow everything out.
 
-## 2. Launch the instance
+[Back to top](#top)
 
-In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
+<a name="launch-the-server" />
+### 2.2 Launch the server
 
-### 2.1 Choose AMI
+In the EC2 Console UI select the `Launch Instance` button then select the `AWS Marketplace` button.
 
-In the search bar enter `snowplow-mini-0.1.0` to find the needed AMI then select it.
+#### 2.2.1 Choose AMI
 
-### 2.2 Choose an Instance Type
+In the search bar enter `snowplow-mini-0.2.0` to find the needed AMI and then select it.
 
-As we are going to be running several applications in unison we recommend to use `t2.medium` or larger.
+#### 2.2.2 Choose an Instance Type
 
-### 2.3 Configure Instance
+As we are going to be running several applications in unison we recommend to use a `t2.medium` or larger.
+
+#### 2.2.3 Configure Instance
 
 If you created your Security Group in a different VPC than the default you will need to select the same VPC in the Network field.
 
-Next open the `Advanced Details` section and paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/scripts/2_run_packer.sh).
+__NOTE__: If you select a custom VPC ensure that you select `Enable` for the Auto-assign Public IP option.
 
-### 2.4 Add Storage
+Next open the `Advanced Details` section and paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/scripts/user_data.sh).
 
-Depending on how long you intend to run SnowplowMini and how much data you intend to send you will need to change the size of the block store accordingly.  For basic testing and debugging 8gb should suffice.
+You will need to generate a new Iglu Server `uid` yourself by typing in the following:
 
-We also recommend changing the `Volume Type` to GP2 from Magnetic for a smoother experience with Elasticsearch.
+```bash
+$host uuidgen
+```
 
-### 2.5 Tag Instance
+Update the user-data file you copied with your new `uid` and then hit next.
+
+#### 2.2.4 Add Storage
+
+Depending on how long you intend to run SnowplowMini and how much data you intend to send/store you will need to change the size of the block store accordingly.  For basic testing and debugging 8gb should suffice.
+
+We also recommend changing the `Volume Type` to GP2 from Magnetic for a smoother experience.
+
+#### 2.2.5 Tag Instance
 
 Add any tags you like here.
 
-### 2.6 Configure Security Group
+#### 2.2.6 Configure Security Group
 
-Select the Security Group you created in Step 1.
+Select the Security Group you created in Step 2.1.
 
-### 2.7 Review
+#### 2.2.7 Review
 
-Press the `Launch` button and select an existing key-pair if you want to be able to SSH onto the box.
+Press the `Launch` button and select an existing key-pair, or create a new one, if you want to be able to SSH onto the box.
 
-## 3. Testing
+[Back to top](#top)
 
-To check that SnowplowMini is running properly:
+<a name="testing" />
+### 2.3 Testing
+
+To check that Snowplow Mini is running properly:
 
 * Get the instances Public IP and check the health status of the collector like so:
   - `curl http://< the public ip>:8080/health`
@@ -76,22 +126,51 @@ To check that SnowplowMini is running properly:
   - `curl http://< the public ip>:9200`
   - You should see a `200 OK` response
 
-## 4. Send some events to Snowplow-mini
+* Open up the Iglu Server frontend:
+  - In your browser navigate to: `http://< the public ip>:8081`
+  - Enter your API key from step 2.2.3 in the top right
+  - Attempt to create a new `api_key` in the keygen section
 
-Now that Snowplow-mini is up and running, you can ping some events at it!
+* Send some events though the pipeline:
+  - Do: `curl http://< the public ip>:8080/i?e=pv`
+  - Then run: `curl http://localhost:9200/good/good/_count`
+    - You should see a count of 1.
+
+[Back to top](#top)
+
+<a name="send-some-events" />
+## 3. Send some events to Snowplow Mini
+
+Now that Snowplow Mini is up and running, you can ping some events at it!
 
 An easy way to quickly send a few test events is to use our example web page.
 
-1. Download the [example web page][example-web-page] locally
-2. Update the both places in the example web page where it says `{{ insert collector URL here }}` argument to the collector URL. This is the same as the public DNS for Snowplow-mini, but you need to add `:8080` onto the end of it. (The port that the Snowplow-mini collector can be found on.)
+1. Download the [example web page][example-web-page] locally.
+2. Update both places in the example web page where it says `{{ insert collector URL here }}` argument to the collector URL. This is the same as the public DNS for Snowplow Mini, but you need to add `:8080` onto the end of it. (The port that the Snowplow Mini collector can be found on.)
 3. Load the html file in your browser and click some buttons to send some events!
-4. Click on the buttons / link to trigger different events
+4. Click on the buttons / link to trigger different events.
 
-## 5. View the data in Kibana
+[Back to top](#top)
 
-Data sent to Snowplow-mini will be processed and loaded into Kibana in real-time.
+<a name="view-in-kibana" />
+## 4. View the data in Kibana
 
-To view the data in Kibana, navigate in your browser to the public DNS for Snowplow-mini and add port 5601 e.g. `elastic-container-dns.amazonaws.com:5601`
+Data sent to Snowplow Mini will be processed and loaded into Kibana in real time.
+
+To view the data in Kibana, navigate in your browser to the public DNS for Snowplow Mini and add port 5601.
+
+### 4.1 Set up the index patterns
+
+To get at the data you will first need to configure your index patterns within Kibana.  Snowplow Mini comes with two:
+
+* `good` : For all of your good events.
+* `bad` : For all of your bad events.
+
+On the Settings tab type these index names into the `Index name or pattern` field.  For `good` select the `collector_tstamp` Time-field name.  For `bad` select the `failure_tstamp` Time-field name.
+
+That's all there is to it!
+
+### 4.2 Discover your data
 
 Once you've loaded Kibana you should be able to view the data via the discover interface:
 
@@ -105,15 +184,20 @@ You can then inspect the individual event data in the UI below:
 
 ![kibana-discover-ui-zoom-in-on-bar][kibana-discover-pic3]
 
-## 6. Next steps
+[Back to top](#top)
 
-### 6.1 Try sending events from other places
+<a name="next-steps" />
+## 5. Next steps
 
-Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to your Snowplow-mini public DNS with the 8080 port explicitly specified (`:8080`).
+### 5.1 Try sending events from other places
 
-### 6.2 Setup Snowplow proper...
+Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to your Snowplow Mini public DNS with the 8080 port explicitly specified (`:8080`).
+
+### 5.2 Setup Snowplow proper...
 
 ...and start recording events at scale.
+
+[Back to top](#top)
 
 [snowplow-mini-bintray-link]: 
 [example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
