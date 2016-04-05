@@ -105,7 +105,7 @@ If you created your Security Group in a different VPC than the default you will 
 
 __NOTE__: If you select a custom VPC ensure that you select `Enable` for the Auto-assign Public IP option.
 
-Next open the `Advanced Details` section and paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/scripts/user_data.sh).
+Next open the `Advanced Details` section and paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/resources/scripts/user_data.sh).
 
 You will need to generate a new Iglu Server `uid` yourself by typing in the following:
 
