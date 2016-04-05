@@ -141,7 +141,7 @@ Press the `Launch` button and select an existing key-pair, or create a new one, 
 <a name="testing" />
 ### 2.3 Testing
 
-To check that Snowplow Mini is running properly:
+Once Snowplow Mini has finished initializing you can check that Snowplow Mini is running properly:
 
 * Get the instances Public IP and check the health status of the collector like so:
   - `curl http://< the public ip>:8080/health`
