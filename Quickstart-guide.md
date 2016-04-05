@@ -67,6 +67,9 @@ Select the `Create Security Group` button and fill in the name, description and 
 
 You will then need to add the following InBound rules:
 
+* Snowplow Mini UI: 
+  - Custom TCP Rule | Port Range (80) 
+  - CIDR range `{{ YOUR IP HERE }}/32`
 * Scala Stream Collector: 
   - Custom TCP Rule | Port Range (8080) 
   - CIDR range `0.0.0.0/0`
@@ -191,14 +194,11 @@ Note: this example assumes the `iglu-central` repository has been cloned in the 
 <a name="send-some-events" />
 ## 3. Send some events to Snowplow Mini
 
-Now that Snowplow Mini is up and running, you can ping some events at it!
+Now that Snowplow Mini is up and running, you can ping some events at it!  An easy way to quickly send a few test events is to use our example web page.
 
-An easy way to quickly send a few test events is to use our example web page.
-
-1. Download the [example web page][example-web-page] locally.
-2. Update both places in the example web page where it says `{{ insert collector URL here }}` argument to the collector URL. This is the same as the public DNS for Snowplow Mini, but you need to add `:8080` onto the end of it. (The port that the Snowplow Mini collector can be found on.)
-3. Load the html file in your browser and click some buttons to send some events!
-4. Click on the buttons / link to trigger different events.
+1. Open up the Snowplow Mini UI at: `http://< the public ip>`
+2. Select the `Example Events` Tab
+3. Press the event triggering buttons on the page!
 
 [Back to top](#top)
 
