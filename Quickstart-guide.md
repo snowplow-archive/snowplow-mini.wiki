@@ -158,7 +158,7 @@ Once Snowplow Mini has finished initializing you can check that Snowplow Mini is
 
 * Send some events though the pipeline:
   - Do: `curl http://< the public ip>:8080/i?e=pv`
-  - Then run: `curl http://localhost:9200/good/good/_count`
+  - Then run: `curl http://<public ip>:9200/good/good/_count`
     - You should see a count of 1.
 
 To understand the flow of data please refer to the following diagram:
