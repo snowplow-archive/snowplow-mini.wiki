@@ -86,7 +86,7 @@ You will then need to add the following InBound rules:
   - CIDR range `{{ YOUR IP HERE }}/32`
 * SSH (optional): 
   - Custom TCP Rule | Port Range (22)
-  - CIDR range `{{ YOUR IP HERE }}/32`
+  - CIDR range `{{ YOUR IP HERE }}/32`a
 
 For OutBound you can leave the default to allow everything out.
 
@@ -111,15 +111,15 @@ If you created your Security Group in a different VPC than the default you will 
 
 __NOTE__: If you select a custom VPC ensure that you select `Enable` for the Auto-assign Public IP option.
 
-Next open the `Advanced Details` section and paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/resources/scripts/user_data.sh).
+Next,
 
-You will need to generate a new Iglu Server `uid` yourself by typing in the following:
+1. open the `Advanced Details` section 
+2. paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/resources/scripts/user_data.sh), and
+3. update the UID value `1AF851AB-EF1B-4109-A8E2-720AC706334C` with a random UUID that you've generated, e.g. by running ``uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/).
 
-```bash
-$host uuidgen
-```
+Your screen should look like this:
 
-Update the user-data file you copied with your new `uid` and then hit next.
+![configure-snowplow-mini-ec2-instance][configure-instance]
 
 #### 2.2.4 Add Storage
 
@@ -258,3 +258,4 @@ Now you can instrument any other Snowplow tracker - just make sure to set the co
 [kibana-discover-pic2]: img/quickstart-view-data-in-kibana-2.png
 [kibana-discover-pic3]: img/quickstart-view-data-in-kibana-3.png
 [security-group-setup]: img/security-group-setup.png
+[configure-instance]:   img/configure-instance.png
