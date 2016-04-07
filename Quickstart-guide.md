@@ -115,7 +115,7 @@ Next,
 
 1. open the `Advanced Details` section 
 2. paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/resources/scripts/user_data.sh), and
-3. update the UID value `1AF851AB-EF1B-4109-A8E2-720AC706334C` with a random UUID that you've generated, e.g. by running ``uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/).
+3. update the UID value `1AF851AB-EF1B-4109-A8E2-720AC706334C` with a random UUID that you've generated, e.g. by running ``uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/). Make a note of this UUID - it is the Super API key for the Iglu schema registry that is bundled with Snowplow Mini: you'll need it to upload your own event and context schemas to Snowplow Mini.
 
 Your screen should look like this:
 
