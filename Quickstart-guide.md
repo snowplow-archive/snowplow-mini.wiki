@@ -67,6 +67,8 @@ Select the `Create Security Group` button and fill in the name, description and 
 
 You will then need to add the following InBound rules:
 
+![snowplow-mini-security-group][security-group-setup]
+
 * Snowplow Mini UI: 
   - Custom TCP Rule | Port Range (80) 
   - CIDR range `{{ YOUR IP HERE }}/32`
@@ -254,3 +256,4 @@ Now you can instrument any other Snowplow tracker - just make sure to set the co
 [kibana-discover-pic1]: img/quickstart-view-data-in-kibana.png
 [kibana-discover-pic2]: img/quickstart-view-data-in-kibana-2.png
 [kibana-discover-pic3]: img/quickstart-view-data-in-kibana-3.png
+[security-group-setup]: img/security-group-setup.png
