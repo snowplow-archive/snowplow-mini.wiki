@@ -84,8 +84,9 @@ You will then need to add the following InBound rules:
 * Iglu Server: 
   - Custom TCP Rule | Port Range (8081)
   - CIDR range `{{ YOUR IP HERE }}/32`
-
-You __should also__ add an `SSH` rule to allow you to get onto the box for debugging purposes.
+* SSH (optional): 
+  - Custom TCP Rule | Port Range (22)
+  - CIDR range `{{ YOUR IP HERE }}/32`
 
 For OutBound you can leave the default to allow everything out.
 
