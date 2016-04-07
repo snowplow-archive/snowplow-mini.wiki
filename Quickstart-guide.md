@@ -257,5 +257,5 @@ Now you can instrument any other Snowplow tracker - just make sure to set the co
 [kibana-discover-pic1]: img/quickstart-view-data-in-kibana.png
 [kibana-discover-pic2]: img/quickstart-view-data-in-kibana-2.png
 [kibana-discover-pic3]: img/quickstart-view-data-in-kibana-3.png
-[security-group-setup]: img/security-group-setup.png
+[security-group-setup]: img/security-groups-setup.png
 [configure-instance]:   img/configure-instance.png
