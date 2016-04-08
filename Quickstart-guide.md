@@ -95,7 +95,7 @@ For OutBound you can leave the default to allow everything out.
 <a name="launch-the-server" />
 ### 2.2 Launch the server
 
-In the EC2 Console UI select the `Launch Instance` button then select the `AWS Marketplace` button.
+In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
 
 #### 2.2.1 Choose AMI
 
