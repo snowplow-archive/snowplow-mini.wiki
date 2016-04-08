@@ -179,8 +179,8 @@ To test and send non-standard Snowplow events such as your own custom-contexts a
 
 1. Get a local copy of your Iglu repository which contains your schemas.
   - This should be modelled after [this folder](https://github.com/snowplow/iglu-central/tree/master/schemas)
-2. Grab a copy of the `iglu_server_upload.sh` script from the Snowplow Mini repository [here](https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/resources/scripts/iglu_server_upload.sh)
-  - `wget https://raw.githubusercontent.com/snowplow/snowplow-mini/release/0.2.0/resources/scripts/iglu_server_upload.sh && chmod +x iglu_server_upload.sh`
+2. Grab a copy of the `iglu_server_upload.sh` script from the Snowplow Mini repository [here](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/iglu_server_upload.sh)
+  - `wget https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/iglu_server_upload.sh && chmod +x iglu_server_upload.sh`
 3. Run the script with the following input:
   - The Host address of the Iglu Server: `http://< the public ip>:8081`
   - The Super API Key you created in step 2.2.3
