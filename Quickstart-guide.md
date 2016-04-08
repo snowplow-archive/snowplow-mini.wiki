@@ -25,7 +25,7 @@ Snowplow Mini is, in essence, the Snowplow real time stack inside of a single im
 2. Giving developers new to Snowplow an easy way to start with Snowplow and understand how the different pieces fit together
 3. Giving people running Snowplow a quick way to debug tracker updates (because they can)
 
-This service is available as an EC2 image within the AWS Marketplace in the following regions:
+This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
 - us-east-1
 - us-west-2
