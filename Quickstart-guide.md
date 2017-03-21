@@ -2,7 +2,7 @@
 
 # Getting started with Snowplow Mini
 
-This page refers to version 0.2.0 of Snowplow Mini.
+This page refers to version 0.2.2 of Snowplow Mini.
 
 ## Contents
 
@@ -29,13 +29,18 @@ Snowplow Mini is, in essence, the Snowplow real time stack inside of a single im
 This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
 - us-east-1
-- us-west-2
+- us-east-2
 - us-west-1
-- eu-central-1
+- us-west-2
+- ca-central-1
 - eu-west-1
+- eu-central-1
+- eu-west-2
 - ap-southeast-1
-- ap-northeast-1
 - ap-southeast-2
+- ap-northeast-2
+- ap-northeast-1
+- ap-south-1
 - sa-east-1
 
 The software stack installed:
