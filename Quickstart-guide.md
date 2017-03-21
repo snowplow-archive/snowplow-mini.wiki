@@ -18,6 +18,7 @@ This page refers to version 0.2.2 of Snowplow Mini.
 - 5. [Next steps](#next-steps)
 
 <a name="overview" />
+
 ## 1. Overview
 
 Snowplow Mini is, in essence, the Snowplow real time stack inside of a single image. It is an easily-deployable, single instance version of Snowplow that serves three use cases:
@@ -58,6 +59,7 @@ Note: All services are configured to start automatically so everything should ha
 [Back to top](#top)
 
 <a name="setup" />
+
 ## 2. Setup
 
 All setup for Snowplow Mini is done within the AWS Console and will incur small amounts of running costs, depending on the size of the EC2 instance you select.
@@ -99,6 +101,7 @@ For OutBound you can leave the default to allow everything out.
 [Back to top](#top)
 
 <a name="launch-the-server" />
+
 ### 2.2 Launch the server
 
 In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
@@ -150,6 +153,7 @@ Press the `Launch` button and select an existing key-pair, or create a new one, 
 [Back to top](#top)
 
 <a name="testing" />
+
 ### 2.3 Testing
 
 Once Snowplow Mini has finished initializing you can check that Snowplow Mini is running properly:
@@ -179,6 +183,7 @@ To understand the flow of data please refer to the following diagram:
 [Back to top](#top)
 
 <a name="iglu-server-usage" />
+
 ### 2.4 Iglu Server usage
 
 To test and send non-standard Snowplow events such as your own custom-contexts and unstructured events you will need to load them into the Iglu Server.
@@ -203,6 +208,7 @@ Note: this example assumes the `iglu-central` repository has been cloned in the 
 [Back to top](#top)
 
 <a name="custom-enrichments" />
+
 ### 2.5 Custom enrichments
 
 To add enrichments to Snowplow Mini:
@@ -218,6 +224,7 @@ To add enrichments to Snowplow Mini:
 [Back to top](#top)
 
 <a name="send-some-events" />
+
 ## 3. Send some events to Snowplow Mini
 
 Now that Snowplow Mini is up and running, you can ping some events at it!  An easy way to quickly send a few test events is to use our example web page.
@@ -229,6 +236,7 @@ Now that Snowplow Mini is up and running, you can ping some events at it!  An ea
 [Back to top](#top)
 
 <a name="view-in-kibana" />
+
 ## 4. View the data in Kibana
 
 Data sent to Snowplow Mini will be processed and loaded into Kibana in real time.
@@ -263,6 +271,7 @@ You can then inspect the individual event data in the UI below:
 [Back to top](#top)
 
 <a name="next-steps" />
+
 ## 5. Next steps
 
 ### 5.1 Try sending events from other places
