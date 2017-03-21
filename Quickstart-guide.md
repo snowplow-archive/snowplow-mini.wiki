@@ -67,6 +67,7 @@ All setup for Snowplow Mini is done within the AWS Console and will incur small 
 [Back to top](#top)
 
 <a name="security-group" />
+
 ### 2.1 Security Group
 
 In the EC2 Console UI select `Security Groups` from the panel on the left.
