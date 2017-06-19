@@ -283,8 +283,7 @@ Now you can instrument any other Snowplow tracker - just make sure to set the co
 
 See [the documentation](https://github.com/snowplow/snowplow/wiki/Scala-Stream-Collector#user-identification) of the Scala Stream Collector for more information regarding the third-party cookie and the `network_userid`
 
-By default the cookie is disabled. In order to enable it you can simply edit [this part](https://github.com/snowplow/snowplow-mini/blob/master/resources/configs/snowplow-stream-collector.hocon#L37-L48) of the config file.
-You can find the exact location of the config file in [this line](https://github.com/snowplow/snowplow-mini/blob/master/resources/init/snowplow_stream_collector_0.6.0#L13). We will change that in a future release (see [this ticket](https://github.com/snowplow/snowplow-mini/issues/93) on GitHub).
+By default the cookie is enabled. In order to disable it you can simply edit [this part](https://github.com/snowplow/snowplow-mini/blob/master/resources/configs/snowplow-stream-collector.hocon#L37-L48) of the config file.
 
 
 ### 5.2 Setup Snowplow proper...
