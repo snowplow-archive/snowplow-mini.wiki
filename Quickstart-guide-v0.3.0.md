@@ -114,8 +114,9 @@ Next,
 1. open the `Advanced Details` section 
 2. paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/user_data.sh), and
 3. update the UID value `980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce` with a random UUID that you've generated, e.g. by running `uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/). Make a note of this UUID - it is the Super API key for the Iglu schema registry that is bundled with Snowplow Mini: you'll need it to upload your own event and context schemas to Snowplow Mini.
+
 __NOTE__: When using this API Key after setup it must be converted to all lower case.
-4. If you want to use HTTPS connection with snowplow-mini, you need to make tls=on and change example.com and example@examle.com with your domain name and email address in the user_data.sh script. Make sure that domain name which you will submit with user_data.sh is redirected to the ip of the server which snowplow-mini will run. If you do not want to use HTTPS connection, you need to make tls=off and remain domain name and email address fields unchanged in the user_data.sh script.
+4. If you want to use HTTPS connection with snowplow-mini, you need to make tls=on and change example.com and example@example.com with your domain name and email address in the user_data.sh script. Make sure that domain name which you will submit with user_data.sh is redirected to the ip of the server which snowplow-mini will run. If you do not want to use HTTPS connection, you need to make tls=off and remain domain name and email address fields unchanged in the user_data.sh script.
 
 
 Your screen should look like this:
@@ -216,7 +217,7 @@ Now that Snowplow Mini is up and running, you can ping some events at it!  An ea
 Data sent to Snowplow Mini will be processed and loaded into Kibana in real time.
 
 To view the data in Kibana, navigate in your browser to the `http://< the public ip>/kibana/`
-__NOTE__: Make sure that there is a trailing slash after kibana eg. kibana/
+__NOTE__: Make sure that there is a trailing slash after kibana e.g. kibana/
 
 ### 4.1 Set up the index patterns
 
