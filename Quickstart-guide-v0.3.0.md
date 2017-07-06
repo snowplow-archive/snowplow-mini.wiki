@@ -81,12 +81,9 @@ You will then need to add the following InBound rules:
   - CIDR range `0.0.0.0/0`
   - Custom TCP Rule | Port Range (443) 
   - CIDR range `0.0.0.0/0` 
-* Iglu Server:
-  - Custom TCP Rule | Port Range (8081)
-  - CIDR range `{{ YOUR IP HERE }}/32`
 * SSH (optional): 
   - Custom TCP Rule | Port Range (22)
-  - CIDR range `{{ YOUR IP HERE }}/32`a
+  - CIDR range `{{ YOUR IP HERE }}/32`
 
 For OutBound you can leave the default to allow everything out.
 
@@ -211,7 +208,8 @@ Note: this example assumes the `iglu-central` repository has been cloned in the 
 
 Now that Snowplow Mini is up and running, you can ping some events at it!  An easy way to quickly send a few test events is to use our example web page.
 
-1. Open up the Snowplow Mini UI at: `http://< the public ip>`
+1. Open up the Snowplow Mini UI at: `http://< the public ip>/spmini/`
+__Note__: Make sure that there is a trailing slash after spmini eg. spmini/
 2. Login with username and password which you choose in step 2.2.3
 2. Select the `Example Events` Tab
 3. Press the event triggering buttons on the page!
