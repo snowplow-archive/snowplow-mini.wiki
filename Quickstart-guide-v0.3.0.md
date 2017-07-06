@@ -81,6 +81,9 @@ You will then need to add the following InBound rules:
   - CIDR range `0.0.0.0/0`
   - Custom TCP Rule | Port Range (443) 
   - CIDR range `0.0.0.0/0` 
+* Iglu Server:
+  - Custom TCP Rule | Port Range (8081)
+  - CIDR range `{{ YOUR IP HERE }}/32`
 * SSH (optional): 
   - Custom TCP Rule | Port Range (22)
   - CIDR range `{{ YOUR IP HERE }}/32`a
@@ -97,7 +100,7 @@ In the EC2 Console UI select the `Launch Instance` button then select the `Commu
 
 #### 2.2.1 Choose AMI
 
-In the search bar enter `snowplow-mini-0.3.0` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.3.0-rc1` to find the needed AMI and then select it.
 
 #### 2.2.2 Choose an Instance Type
 
@@ -114,10 +117,9 @@ Next,
 1. open the `Advanced Details` section 
 2. paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/user_data.sh), and
 3. update the UID value `980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce` with a random UUID that you've generated, e.g. by running `uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/). Make a note of this UUID - it is the Super API key for the Iglu schema registry that is bundled with Snowplow Mini: you'll need it to upload your own event and context schemas to Snowplow Mini.
-
 __NOTE__: When using this API Key after setup it must be converted to all lower case.
-
-4. If you want to use HTTPS connection with snowplow-mini, you need to make tls=on and change example.com and example@example.com with your domain name and email address in the user_data.sh script. Make sure that domain name which you will submit with user_data.sh is redirected to the ip of the server which snowplow-mini will run. If you do not want to use HTTPS connection, you need to make tls=off and remain domain name and email address fields unchanged in the user_data.sh script.
+4. If you want to use HTTPS connection with Snowplow Mini, you need to make tls=on and change example.com with your domain name in the user_data.sh script. Make sure that domain name which you will submit with user_data.sh is redirected to the ip of the server which Snowplow Mini will run. If you do not want to use HTTPS connection, you need to make tls=off and remain domain name unchanged in the user_data.sh script.
+5. While accessing Snowplow Mini services, http authentication is required. Change username and password fields in the user_data.sh for http authentication. Make a note of this username and password, you'll need them to access Snowplow Mini services. 
 
 
 Your screen should look like this:
@@ -126,7 +128,7 @@ Your screen should look like this:
 
 #### 2.2.4 Add Storage
 
-Depending on how long you intend to run SnowplowMini and how much data you intend to send/store you will need to change the size of the block store accordingly.  For basic testing and debugging 8gb should suffice.
+Depending on how long you intend to run Snowplow Mini and how much data you intend to send/store you will need to change the size of the block store accordingly.  For basic testing and debugging 8gb should suffice.
 
 We also recommend changing the `Volume Type` to GP2 from Magnetic for a smoother experience.
 
@@ -155,7 +157,7 @@ Once Snowplow Mini has finished initializing you can check that Snowplow Mini is
   - You should see a `200 OK` response
 
 * Open up Elasticsearch and check the returned JSON:
-  - `curl http://< the public ip>/elasticsearch`
+  - `curl --user username:password http://< the public ip>/elasticsearch`
   - You should see a `200 OK` response
 
 * Open up the Iglu Server frontend:
@@ -164,8 +166,8 @@ Once Snowplow Mini has finished initializing you can check that Snowplow Mini is
   - Attempt to create a new `api_key` in the keygen section
 
 * Send some events though the pipeline:
-  - Do: `curl http://< the public ip>/collector/i?e=pv`
-  - Then run: `curl http://<public ip>/elasticsearch/good/good/_count`
+  - Do: `curl --user username:password http://< the public ip>/collector/i?e=pv`
+  - Then run: `curl --user username:password http://<public ip>/elasticsearch/good/good/_count`
     - You should see a count of 1.
 
 To understand the flow of data please refer to the following diagram:
@@ -182,21 +184,25 @@ To test and send non-standard Snowplow events such as your own custom-contexts a
 
 1. Get a local copy of your Iglu repository which contains your schemas.
   - This should be modelled after [this folder](https://github.com/snowplow/iglu-central/tree/master/schemas)
-2. Grab a copy of the `iglu_server_upload.sh` script from the Snowplow Mini repository [here](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/iglu_server_upload.sh)
-  - `wget https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/iglu_server_upload.sh && chmod +x iglu_server_upload.sh`
-3. Run the script with the following input:
-  - The Host address of the Iglu Server: `http://< the public ip>/igluserver`
+2. Download the latest Igluctl from Bintray: 
+```bash
+$host wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.2.0.zip
+$host unzip -j igluctl_0.2.0.zip
+```
+3. Run the executable with the following input:
+  - The Host address of the Iglu Server: `http://< the public ip>:8081`
   - The Super API Key you created in step 2.2.3
   - The path to your schemas
-4. After uploading the schemas, don't forget the restart the cache with restart button under the control plane tab in the snowplow-mini dashboard.
-
 For example to load the `iglu-central` repository into the Iglu Server:
 
 ```bash
-$host ./iglu_server_upload.sh http://< the public ip>/igluserver 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce ./iglu-central/schemas
+$host /path/to/igluctl static push iglu-central/schemas http://< the public ip>:8081 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce --public
 ```
 
-Note: this example assumes the `iglu-central` repository has been cloned in the same directory as the bash file.
+Note: this example assumes the `iglu-central` repository has been cloned in the same directory as the where executable is ran.
+
+4. After uploading the schemas don't forget the clear the cache with restart button under the control plane tab in the Snowplow Mini dashboard.
+
 
 [Back to top](#top)
 <a name="send-some-events" />
@@ -206,6 +212,7 @@ Note: this example assumes the `iglu-central` repository has been cloned in the 
 Now that Snowplow Mini is up and running, you can ping some events at it!  An easy way to quickly send a few test events is to use our example web page.
 
 1. Open up the Snowplow Mini UI at: `http://< the public ip>`
+2. Login with username and password which you choose in step 2.2.3
 2. Select the `Example Events` Tab
 3. Press the event triggering buttons on the page!
 
@@ -218,7 +225,7 @@ Now that Snowplow Mini is up and running, you can ping some events at it!  An ea
 Data sent to Snowplow Mini will be processed and loaded into Kibana in real time.
 
 To view the data in Kibana, navigate in your browser to the `http://< the public ip>/kibana/`
-__NOTE__: Make sure that there is a trailing slash after kibana e.g. kibana/
+__NOTE__: Make sure that there is a trailing slash after kibana eg. kibana/
 
 ### 4.1 Set up the index patterns
 
