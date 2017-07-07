@@ -163,7 +163,7 @@ Once Snowplow Mini has finished initializing you can check that Snowplow Mini is
   - Attempt to create a new `api_key` in the keygen section
 
 * Send some events though the pipeline:
-  - Do: `curl --user username:password http://< the public ip>/collector/i?e=pv`
+  - Do: `curl http://< the public ip>/collector/i?e=pv`
   - Then run: `curl --user username:password http://<public ip>/elasticsearch/good/good/_count`
     - You should see a count of 1.
 
