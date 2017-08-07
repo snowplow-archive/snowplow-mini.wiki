@@ -1,6 +1,6 @@
 <a name="top" />
 
-# Snowplow Mini Control Plane API 
+# Control Plane API 
 
 Snowplow Mini Control Plane API is created for controlling and configuring the Snowplow Mini instance without ssh to it. You can use control plane from Snowplow Mini dashboard or you can send request to specific endpoint of the api with curl.
 
