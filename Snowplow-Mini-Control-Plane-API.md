@@ -4,17 +4,15 @@
 
 Snowplow Mini Control Plane API is created for controlling and configuring the Snowplow Mini instance without ssh to it. You can use control plane from Snowplow Mini dashboard or you can send request to specific endpoint of the api with curl.
 
-### Authentication
-
-
-
-### Current Methods
+### 1. Authentication
 
 The Control Plane uses [HTTP basic access authentication](https://en.wikipedia.org/wiki/Basic_access_authentication).
 
 This means that you need to add "-u username:password" to all `curl` commands, where `username` and `password` are as you specified in the Snowplow Mini setup.  
 
-#### 1. Service restart
+### 2. Current Methods
+
+#### 2.1 Service restart
 
     /control-plane/restart-services
 
