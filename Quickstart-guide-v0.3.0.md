@@ -163,7 +163,7 @@ Once Snowplow Mini has finished initializing you can check that Snowplow Mini is
   - You should see a `200 OK` response
 
 * Open up the Iglu Server frontend:
-  - In your browser navigate to: `http://< the public ip>/igluserver/`
+  - In your browser navigate to: `http://< the public ip>/iglu-server/`
   - Enter your API key from step 2.2.3 in the top right
   - Attempt to create a new `api_key` in the keygen section
 
