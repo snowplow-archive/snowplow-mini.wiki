@@ -19,7 +19,8 @@ This means that you need to add "-u username:password" to all `curl` commands, w
 Example using `curl`:
 
 ```
-$ curl -XPUT http://${snowplow_mini_ip}/control-plane/restart-services -u username:password
+$ curl -XPUT http://${snowplow_mini_ip}/control-plane/restart-services \
+       -u username:password
 ```
 
 Restarts all the services running inside the Snowplow Mini, including Stream Collector, Stream Enrich, Elasticsearch Loader. 
