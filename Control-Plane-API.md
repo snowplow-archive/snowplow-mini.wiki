@@ -25,4 +25,6 @@ $ curl -XPUT http://${snowplow_mini_ip}/control-plane/restart-services \
 
 Restarts all the services running inside the Snowplow Mini, including Stream Collector, Stream Enrich, Elasticsearch Loader. 
 
+Return status 200 means that services have been successfully restarted. 
+
 [Back to top](#top)
