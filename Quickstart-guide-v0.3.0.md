@@ -155,7 +155,7 @@ Press the `Launch` button and select an existing key-pair, or create a new one, 
 Once Snowplow Mini has finished initializing you can check that Snowplow Mini is running properly:
 
 * Get the instances Public IP and check the health status of the collector like so:
-  - `curl http://< the public ip>/collector/health`
+  - `curl http://< the public ip>/health`
   - You should see a `200 OK` response
 
 * Open up Elasticsearch and check the returned JSON:
@@ -163,12 +163,12 @@ Once Snowplow Mini has finished initializing you can check that Snowplow Mini is
   - You should see a `200 OK` response
 
 * Open up the Iglu Server frontend:
-  - In your browser navigate to: `http://< the public ip>/iglu-server/`
+  - In your browser navigate to: `http://< the public ip>/iglu-server`
   - Enter your API key from step 2.2.3 in the top right
   - Attempt to create a new `api_key` in the keygen section
 
 * Send some events though the pipeline:
-  - Do: `curl http://< the public ip>/collector/i?e=pv`
+  - Do: `curl http://< the public ip>/i?e=pv`
   - Then run: `curl --user username:password http://<public ip>/elasticsearch/good/good/_count`
     - You should see a count of 1.
 
@@ -213,8 +213,7 @@ Note: this example assumes the `iglu-central` repository has been cloned in the 
 
 Now that Snowplow Mini is up and running, you can ping some events at it!  An easy way to quickly send a few test events is to use our example web page.
 
-1. Open up the Snowplow Mini UI at: `http://< the public ip>/spmini/`
-__Note__: Make sure that there is a trailing slash after spmini eg. spmini/
+1. Open up the Snowplow Mini UI at: `http://< the public ip>/home`
 2. Login with username and password which you choose in step 2.2.3
 2. Select the `Example Events` Tab
 3. Press the event triggering buttons on the page!
@@ -227,8 +226,7 @@ __Note__: Make sure that there is a trailing slash after spmini eg. spmini/
 
 Data sent to Snowplow Mini will be processed and loaded into Kibana in real time.
 
-To view the data in Kibana, navigate in your browser to the `http://< the public ip>/kibana/`
-__NOTE__: Make sure that there is a trailing slash after kibana eg. kibana/
+To view the data in Kibana, navigate in your browser to the `http://< the public ip>/kibana`
 
 ### 4.1 Set up the index patterns
 
@@ -263,7 +261,7 @@ You can then inspect the individual event data in the UI below:
 
 ### 5.1 Try sending events from other places
 
-Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to `http://< the public ip>/collector`
+Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to `http://< the public ip>`
 
 #### Allow the use of a third-party cookie.
 
