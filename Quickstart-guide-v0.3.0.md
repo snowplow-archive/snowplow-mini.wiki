@@ -50,7 +50,7 @@ The software stack installed:
 * Snowplow Stream Enrich 0.10.0
 * Snowplow Elasticsearch Sink 0.8.0
 * Snowplow Iglu Server 0.2.0
-* Elasticsearch 1.4
+* Elasticsearch 1.7.5
 * Kibana 4.0.1
 * Postgresql 9.5
 
