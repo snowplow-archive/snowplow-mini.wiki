@@ -112,7 +112,7 @@ __NOTE__: If you select a custom VPC ensure that you select `Enable` for the Aut
 Next,
 
 1. open the `Advanced Details` section 
-2. paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/resources/scripts/user_data.sh), and
+2. paste in [this user-data script](https://raw.githubusercontent.com/snowplow/snowplow-mini/master/utils/scripts/user_data.sh), and
 3. update the UID value `980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce` with a random UUID that you've generated, e.g. by running `uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/). Make a note of this UUID - it is the Super API key for the Iglu schema registry that is bundled with Snowplow Mini: you'll need it to upload your own event and context schemas to Snowplow Mini.
 
 __NOTE__: When using this API Key after setup it must be converted to all lower case.
