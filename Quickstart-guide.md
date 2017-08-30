@@ -278,7 +278,7 @@ You can find the exact location of the config file in [this line](https://github
 [Back to top](#top)
 
 [example-web-page]: https://github.com/snowplow/snowplow-mini/blob/master/examples/example-web-page-1.html
-[snowplow-mini-topology]: img-v0.3.0/snowplow-mini-topology.jpg
+[snowplow-mini-topology]: https://raw.githubusercontent.com/snowplow/snowplow-mini/master/utils/topology/snowplow-mini-topology.jpg
 [kibana-discover-pic1]: img-v0.3.0/quickstart-view-data-in-kibana-1.png
 [kibana-discover-pic2]: img-v0.3.0/quickstart-view-data-in-kibana-2.png
 [kibana-discover-pic3]: img-v0.3.0/quickstart-view-data-in-kibana-3.png
