@@ -29,20 +29,20 @@ Snowplow Mini is, in essence, the Snowplow real time stack inside of a single im
 
 This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
-- us-east-1
-- us-east-2
-- us-west-1
-- us-west-2
-- ca-central-1
-- eu-west-1
-- eu-central-1
-- eu-west-2
-- ap-southeast-1
-- ap-southeast-2
-- ap-northeast-2
-- ap-northeast-1
-- ap-south-1
-- sa-east-1
+- ap-northeast-1: ami-212cd447
+- ap-northeast-2: ami-054a926b
+- ap-south-1: ami-52490d3d
+- ap-southeast-1: ami-fb5b3998
+- ap-southeast-2: ami-90b055f2
+- ca-central-1: ami-6b44fa0f
+- eu-central-1: ami-cf11bba0
+- eu-west-1: ami-9b6398e2
+- eu-west-2: ami-19c6d67d
+- sa-east-1: ami-b56615d9
+- us-east-1: ami-3e707945
+- us-east-2: ami-cbdffcae
+- us-west-1: ami-a6390dc6
+- us-west-2: ami-e3ad479b
 
 The software stack installed:
 
@@ -97,7 +97,7 @@ In the EC2 Console UI select the `Launch Instance` button then select the `Commu
 
 #### 2.2.1 Choose AMI
 
-In the search bar enter `snowplow-mini-0.3.0-rc1` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.3.0` to find the needed AMI and then select it.
 
 #### 2.2.2 Choose an Instance Type
 
