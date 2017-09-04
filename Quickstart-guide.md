@@ -192,13 +192,13 @@ $host wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.2.0.zip
 $host unzip -j igluctl_0.2.0.zip
 ```
 3. Run the executable with the following input:
-  - The Host address of the Iglu Server: `http://< the public ip>:8081`
+  - The Host address of the Iglu Server: `http://< the public ip>/iglu-server`
   - The Super API Key you created in step 2.2.3
   - The path to your schemas
 For example to load the `iglu-central` repository into the Iglu Server:
 
 ```bash
-$host /path/to/igluctl static push iglu-central/schemas http://< the public ip>:8081 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce --public
+$host /path/to/igluctl static push iglu-central/schemas http://< the public ip>/iglu-server 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce --public
 ```
 
 Note: this example assumes the `iglu-central` repository has been cloned in the same directory as the where executable is ran.
