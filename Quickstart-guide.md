@@ -205,6 +205,20 @@ Note: this example assumes the `iglu-central` repository has been cloned in the 
 
 4. After uploading the schemas don't forget the clear the cache with restart button under the control plane tab in the Snowplow Mini dashboard.
 
+[Back to top](#top)
+<a name="custom-enrichments" />
+
+### 2.5 Custom enrichments
+
+To add enrichments to Snowplow Mini:
+
+1. SSH into the Snowplow mini machine: `ssh -i private-key.pem ubuntu@IP`
+2. Create a directory to store enrichments: `mkdir snowplow/configs/enrichments`
+3. Copy or create a new file containing the enrichment. The enrichment should follow the format [here](https://github.com/snowplow/snowplow/wiki/Configurable-enrichments). If the enrichment relies on additional schemas these should be uploaded to the Iglu server using the API: `vim snowplow/configs/enrichments/example.json`
+4. Add the --enrichments folder to the init.d file for stream enrich: `sudo vim /etc/init.d/snowplow_stream_enrich_0.7.0`
+5. Add `--enrichments file:/home/ubuntu/snowplow/configs/enrichments` to the end of the cmd= string.
+6. Save the file
+7. Restart the stream service: `sudo service snowplow_stream_enrich_0.7.0 restart`
 
 [Back to top](#top)
 <a name="send-some-events" />
