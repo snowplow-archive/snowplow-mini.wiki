@@ -2,7 +2,7 @@
 
 # Control Plane API 
 
-Snowplow Mini Control Plane API is created for controlling and configuring the Snowplow Mini instance without ssh to it. You can use control plane from Snowplow Mini dashboard or you can send request to specific endpoint of the api with curl.
+Snowplow Mini Control Plane API is created for controlling and configuring the Snowplow Mini instance without ssh to it. You can use control plane from Snowplow Mini dashboard or you can send a request to a specific endpoint of the API with curl.
 
 ### 1. Authentication
 
@@ -23,7 +23,7 @@ $ curl -XPUT http://${snowplow_mini_ip}/control-plane/restart-services \
        -u username:password
 ```
 
-Restarts all the services running inside the Snowplow Mini, including Stream Collector, Stream Enrich, Elasticsearch Loader. 
+Restarts all the services running on the Snowplow Mini, including Stream Collector, Stream Enrich, Elasticsearch Loader. 
 
 This API call blocks until all the services have been restarted.
 
@@ -36,15 +36,19 @@ Return status 200 means that services have been successfully restarted.
 Example using `curl`:
 ```
 curl -XPOST http://${snowplow_mini_ip}/control-plane/external-iglu \
-    -d "iglu_server_uri=${external_iglu_uri}& \
-        iglu_server_apikey=${external_iglu_server_apikey}& \
-        vendor_prefix=${vendor_prefix}"
+    -d "uri=${external_iglu_uri}& \
+        apikey=${external_iglu_server_apikey}& \
+        vendor_prefix=${vendor_prefix}& \
+        name=${iglu_server_name}& \
+        priority=${priority}"
     -u username:password
 ```
 
-Adds given informations of the external Iglu Server to iglu resolver json file to use it with Stream Enrich.
+Adds given pieces of information of the external Iglu Server to iglu resolver json file to use it with Stream Enrich.
 
-Return status 200 means that informations are added to iglu resolver json file and Stream Enrich is restarted successfully.
+Note that a lower priority number means that the repo is ranked higher in terms of priority. 
+
+Return status 200 means that pieces of information are added to iglu resolver json file and Stream Enrich is restarted successfully.
 
 __Note__: Apikey must follow the UUID format.
 
@@ -74,7 +78,7 @@ curl -XPOST http://${snowplow_mini_ip}/control-plane/local-iglu-apikey \
     -u username:password
 ```
 
-Adds provided apikey to section of local Iglu Server in the iglu resolver json config. Restarts to Stream Enrich to activate the changes. 
+Adds provided apikey to the section of local Iglu Server in the iglu resolver json config. Restarts to Stream Enrich to activate the changes. 
 
 Return status 200 means that apikey is added and Stream Enrich is restarted successfully.
 
@@ -94,7 +98,7 @@ curl -XPOST http://${snowplow_mini_ip}/control-plane/credentials \
 
 Changes the credentials for basic HTTP authentication. 
 
-You will get always empty reply from server because caddy server will be restarted after credentials are submitted and connection will be lost until caddy server is up and running. 
+You will get always empty reply from the server because caddy server will be restarted after credentials are submitted and the connection will be lost until caddy server is up and running. 
 
 #### 2.6 Add domain name
 
@@ -107,9 +111,9 @@ curl -XPOST http://${snowplow_mini_ip}/control-plane/domain-name \
     -u username:password
 ```
 
-Adds domain name for Snowplow Mini instance. After adding domain name, your connection will be secured with TLS automatically. Make sure that given domain name is resolving to Snowplow Mini instance IP address. 
+Adds domain name for Snowplow Mini instance. After adding the domain name, your connection will be secured with TLS automatically. Make sure that given domain name is resolving to Snowplow Mini instance IP address. 
 
-You will get always empty reply from server because caddy server will be restarted after domain name is submitted and connection will be lost until caddy server is up and running.
+You will get always empty reply from the server because caddy server will be restarted after the domain name is submitted and the connection will be lost until caddy server is up and running.
 
 #### 2.7 Get Snowplow Mini version
 
