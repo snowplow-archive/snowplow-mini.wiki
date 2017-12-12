@@ -46,9 +46,9 @@ This service is available as an EC2 image within the AWS Community AMIs in the f
 
 The software stack installed:
 
-* Snowplow Stream Collector x
-* Snowplow Stream Enrich x
-* Snowplow Elasticsearch Sink x
+* Snowplow Stream Collector 0.11.0
+* Snowplow Stream Enrich 0.12.0
+* Snowplow Elasticsearch Sink 0.10.1
 * Snowplow Iglu Server 0.2.0
 * Elasticsearch 1.7.5
 * Kibana 4.0.1
@@ -111,9 +111,9 @@ __NOTE__: If you select a custom VPC ensure that you select `Enable` for the Aut
 
 Next,
 
-1. While accessing Snowplow Mini services, http authentication is required. You can access to the Snowplow Mini dashboard with `USERNAME_PLACEHOLDER` and `PASSWORD_PLACEHOLDER` credentials after the setup. However, you __should__ change these default credentials with the new username and new password as a first step. Credentials can be changed via Control Plane. You can find the Control Plane under the last tab in the dashboard.
-2. As as second step, you should change the super apikey for the Iglu schema registry that is bundled with Snowplow Mini. Apikey can be changed via Control Plane. Apikey must be in a UUID format. You can generate new UUID by running `uuidgen` at the command line, or an online UUID generator like [this one](https://www.uuidgenerator.net/). Make a note of this UUID, you'll need it to upload your own event and context schemas to Snowplow Mini.
-3. If you want to use HTTPS connection with Snowplow Mini, you need to submit domain name via Control Plane. Make sure that domain name which you will submit is redirected to the ip of the server which Snowplow Mini will run.
+1. While accessing Snowplow Mini services, http authentication is required. You can access the Snowplow Mini dashboard with `USERNAME_PLACEHOLDER` and `PASSWORD_PLACEHOLDER` credentials once the instance is running. However, you __should__ change these default credentials with a new username and new password as a first step. Credentials can be changed via the control plane. You can find the control plane under the last tab in the dashboard.
+2. As as second step, you should change the super API key for the Iglu schema registry that is bundled with Snowplow Mini. This API key can be changed via the control plane. It must be a UUID. You can generate a new UUID by running `uuidgen` at the command line, or using an online UUID generator like [this one](https://www.uuidgenerator.net/). Make a note of this UUID, you'll need it to upload your own event and context schemas to Snowplow Mini.
+3. If you want to use HTTPS to connect to Snowplow Mini, you need to submit a domain name via the control plane. Make sure that the domain name you submit is redirected to the IP of the server which Snowplow Mini will run.
 
 __NOTE__: You can find the detailed information about the Control Plane features in the [Control Plane API wiki](https://github.com/snowplow/snowplow-mini/wiki/Control-Plane-API).
 
@@ -143,22 +143,22 @@ Press the `Launch` button and select an existing key-pair, or create a new one, 
 
 Once Snowplow Mini has finished initializing you can check that Snowplow Mini is running properly:
 
-* Get the instances Public IP and check the health status of the collector like so:
-  - `curl http://< the public ip>/health`
+* Get the instances Public DNS and check the health status of the collector like so:
+  - `curl http://<public dns>/health`
   - You should see a `200 OK` response
 
-* Open up Elasticsearch and check the returned JSON:
-  - `curl --user username:password http://< the public ip>/elasticsearch`
+* Check the JSON returned by the Elasticsearch API:
+  - `curl --user username:password http://<public dns>/elasticsearch`
   - You should see a `200 OK` response
 
 * Open up the Iglu Server frontend:
-  - In your browser navigate to: `http://< the public ip>/iglu-server`
+  - In your browser navigate to: `http://<public dns>/iglu-server`
   - Enter your API key from step 2.2.3 in the top right
   - Attempt to create a new `api_key` in the keygen section
 
 * Send some events though the pipeline:
-  - Do: `curl http://< the public ip>/i?e=pv`
-  - Then run: `curl --user username:password http://<public ip>/elasticsearch/good/good/_count`
+  - `curl http://<public dns>/i?e=pv`
+  - Then run: `curl --user username:password http://<public dns>/elasticsearch/good/good/_count`
     - You should see a count of 1.
 
 To understand the flow of data please refer to the following diagram:
@@ -171,7 +171,7 @@ To understand the flow of data please refer to the following diagram:
 
 ### 2.4 Iglu Server usage
 
-To test and send non-standard Snowplow events such as your own custom-contexts and unstructured events you will need to load them into the Iglu Server.
+To test and send non-standard Snowplow events such as your own custom-contexts and unstructured events you will need to load them into Iglu Server.
 
 1. Get a local copy of your Iglu repository which contains your schemas.
   - This should be modelled after [this folder](https://github.com/snowplow/iglu-central/tree/master/schemas)
@@ -181,34 +181,34 @@ $host wget http://dl.bintray.com/snowplow/snowplow-generic/igluctl_0.2.0.zip
 $host unzip -j igluctl_0.2.0.zip
 ```
 3. Run the executable with the following input:
-  - The Host address of the Iglu Server: `http://< the public ip>/iglu-server`
+  - The Host address of the Iglu Server: `http://<public dns>/iglu-server`
   - The Super API Key you created in step 2.2.3
   - The path to your schemas
-For example to load the `iglu-central` repository into the Iglu Server:
+For example to load the `iglu-central` repository into Iglu Server:
 
 ```bash
-$host /path/to/igluctl static push iglu-central/schemas http://< the public ip>/iglu-server 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce --public
+$host /path/to/igluctl static push iglu-central/schemas http://<public dns>/iglu-server 980ae3ab-3aba-4ffe-a3c2-3b2e24e2ffce --public
 ```
 
-Note: this example assumes the `iglu-central` repository has been cloned in the same directory as the where executable is ran.
+Note: this example assumes the `iglu-central` repository has been cloned in the same directory as where executable is run.
 
-4. After uploading the schemas don't forget the clear the cache with restart button under the control plane tab in the Snowplow Mini dashboard.
+4. After uploading the schemas don't forget to clear the cache with the restart button under the control plane tab in the Snowplow Mini dashboard.
 
 [Back to top](#top)
 <a name="custom-enrichments" />
 
 ### 2.5 Custom enrichments
 
-You can add new custom enrichments via Control Plane. Only thing you have to do is submitting the enrichment file which you created after examined the this [wiki page](https://github.com/snowplow/snowplow/wiki/Configurable-enrichments). If the enrichment relies on additional schemas these should be uploaded to the Iglu server.
+You can add new custom enrichments via the control plane. The only thing you have to do is submit the enrichment file which you created according to this [wiki page](https://github.com/snowplow/snowplow/wiki/Configurable-enrichments). If the enrichment relies on additional schemas these should be uploaded to the Iglu server.
 
 [Back to top](#top)
 <a name="send-some-events" />
 
 ## 3. Send some events to Snowplow Mini
 
-Now that Snowplow Mini is up and running, you can ping some events at it!  An easy way to quickly send a few test events is to use our example web page.
+Now that Snowplow Mini is up and running, you can sned some events!  An easy way to quickly send a few test events is to use our example web page.
 
-1. Open up the Snowplow Mini UI at: `http://< the public ip>/home`
+1. Open up the Snowplow Mini UI at: `http://<public dns>/home`
 2. Login with username and password which you choose in step 2.2.3
 2. Select the `Example Events` Tab
 3. Press the event triggering buttons on the page!
@@ -219,9 +219,11 @@ Now that Snowplow Mini is up and running, you can ping some events at it!  An ea
 
 ## 4. View the data in Kibana
 
-Data sent to Snowplow Mini will be processed and loaded into Kibana in real time.
+Data sent to Snowplow Mini will be processed and loaded into Elasticsearch in real time.
 
-To view the data in Kibana, navigate in your browser to the `http://< the public ip>/kibana`
+In turn, it will be made available in Kibana.
+
+To view the data in Kibana, navigate in your browser to `http://<public dns>/kibana`
 
 ### 4.1 Set up the index patterns
 
@@ -256,15 +258,7 @@ You can then inspect the individual event data in the UI below:
 
 ### 5.1 Try sending events from other places
 
-Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to `http://< the public ip>`
-
-#### Allow the use of a third-party cookie.
-
-See [the documentation](https://github.com/snowplow/snowplow/wiki/Scala-Stream-Collector#user-identification) of the Scala Stream Collector for more information regarding the third-party cookie and the `network_userid`
-
-By default the cookie is enable. In order to enable it you can simply edit [this part](https://github.com/snowplow/snowplow-mini/blob/master/resources/configs/snowplow-stream-collector.hocon#L37-L48) of the config file.
-You can find the exact location of the config file in [this line](https://github.com/snowplow/snowplow-mini/blob/master/resources/init/snowplow_stream_collector_0.6.0#L13).
-
+Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to `http://<public dns>`
 
 ### 5.2 Setup Snowplow proper...
 
