@@ -275,7 +275,7 @@ You can then inspect the individual event data in the UI below:
 
 ### 5.1 Try sending events from other places
 
-Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to `http://< the public ip>`
+Now you can instrument any other Snowplow tracker - just make sure to set the collector URL to `< the public ip>`
 
 #### Allow the use of a third-party cookie.
 
