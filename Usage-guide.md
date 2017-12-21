@@ -15,11 +15,12 @@ instance. If it is not the case, please refer to the [[Setup-guide]] page.
   - 2.4 [Copying your Iglu repository to Snowplow Mini (optional)](#iglu-copy)
   - 2.5 [Setting up HTTPS (optional)](#https)
 - 3. [Sending events to Snowplow Mini](#sending)
-- 4. [Viewing the data in Kibana](#kibana)
-- 5. [Uploading custom enrichments](#enrichments)
-- 6. [Adding a custom schema](#add-schema)
-- 7. [Adding an external Iglu repository](#iglu-external)
-- 8. [Next steps](#next)
+- 4. [Accessing the Elasticsearch API](#es)
+- 5. [Viewing the data in Kibana](#kibana)
+- 6. [Uploading custom enrichments](#enrichments)
+- 7. [Adding a custom schema](#add-schema)
+- 8. [Adding an external Iglu repository](#iglu-external)
+- 9. [Next steps](#next)
 
 <a name="overview">
 
@@ -154,22 +155,39 @@ the Snowplow Mini instance.
 
 [Back to top](#top)
 
+<a name="es">
+
+## 4. Accessing the Elasticsearch API
+
+Snowplow Mini makes the Elasticsearch HTTP API available at `http://<public dns>/elasticsearch`, you
+can check it's working by:
+
+* Checking the Elasticsearch API is available:
+  - `curl --user username:password http://<public dns>/elasticsearch`
+  - You should see a `200 OK` response
+
+* Checking the number of good events we sent in step 3:
+  - `curl --user username:password http://<public dns>/elasticsearch/good/good/_count`
+  - You should see the appropriate count of sent events
+
+[Back to top](#top)
+
 <a name="kibana">
 
-## 4. Viewing the data in Kibana
+## 5. Viewing the data in Kibana
 
 Data sent to Snowplow Mini will be processed and loaded into Elasticsearch in real time. In turn, it
 will be made available in Kibana. To view the data in Kibana, navigate in your browser to
 `http://<public dns>/kibana`
 
-### 4.1 Index patterns
+### 5.1 Index patterns
 
 Snowplow Mini comes with two index patterns:
 
 * `good` : For all of your good events, indexed on `collector_tstamp`.
 * `bad` : For all of your bad events, indexed in `failure_tstamp`.
 
-### 4.2 Discover your data
+### 5.2 Discover your data
 
 Once you've loaded Kibana you should be able to view the data via the discover interface:
 
@@ -188,7 +206,7 @@ You can then inspect the individual event data in the UI below:
 
 <a name="enrichments">
 
-## 5. Uploading custom enrichments
+## 6. Uploading custom enrichments
 
 You can add new custom enrichments via the Control Plane tab. The only thing you have to do is
 submit the enrichment file which you created according to this
@@ -199,7 +217,7 @@ relies on additional schemas these should be uploaded to the Iglu repository.
 
 <a name="add-schema">
 
-## 6. Adding a custom schema
+## 7. Adding a custom schema
 
 - Input the write API key created in subsection 2.3 in the input box in the top right corner
 - Develop the `schemas` section
@@ -209,14 +227,14 @@ relies on additional schemas these should be uploaded to the Iglu repository.
 
 <a name="iglu-external">
 
-## 7. Adding an external Iglu repository
+## 8. Adding an external Iglu repository
 
 If you already have an external Iglu repository available, instead of copying it inside the Iglu
 repository bundled with the Snowplow Mini instance as shown in 2.4, you can add it directly with
 the Control Plane's `Add an external Iglu repository` form. Note that if you're using a static
 repository hosted on S3, you can omit providing an API key.
 
-## 8. Next steps
+## 9. Next steps
 
 If you'd like to access the Control Plane API programmatically, you can check out the
 [[Control-Plane-API]] wiki page

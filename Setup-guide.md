@@ -15,8 +15,7 @@ This page refers to version 0.4.0 of Snowplow Mini.
 - 7. [Tag Instance](#tag)
 - 8. [Configure Security Group](#sec-group)
 - 9. [Review](#review)
-- 10. [Testing](#testing)
-- 11. [Next steps](#next-steps)
+- 10. [Next steps](#next-steps)
 
 <a name="overview" />
 
@@ -141,28 +140,9 @@ Select the Security Group you created in Step 2.
 Press the `Launch` button and select an existing key-pair, or create a new one, if you want to be
 able to SSH onto the box.
 
-<a name="testing" />
-
-## 10. Testing
-
-Once Snowplow Mini has finished initializing you can check that Snowplow Mini is running properly:
-
-* Get the instances Public DNS and check the health status of the collector like so:
-  - `curl http://<public dns>/health`
-  - You should see a `200 OK` response
-
-* Check the JSON returned by the Elasticsearch API:
-  - `curl --user username:password http://<public dns>/elasticsearch`
-  - You should see a `200 OK` response
-
-* Send some events though the pipeline:
-  - `curl http://<public dns>/i?e=pv`
-  - `curl --user username:password http://<public dns>/elasticsearch/good/good/_count`
-  - You should see a count of 1.
-
 [Back to top](#top)
 
-## 11. Next steps
+## 10. Next steps
 
 Now that the Snowplow Mini instance is running you're ready to check out the [[Usage-guide]].
 
