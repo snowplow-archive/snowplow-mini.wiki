@@ -36,11 +36,7 @@ Return status 200 means that services have been successfully restarted.
 Example using `curl`:
 ```
 curl -XPOST http://${snowplow_mini_ip}/control-plane/external-iglu \
-    -d "uri=${external_iglu_uri}& \
-        apikey=${external_iglu_server_apikey}& \
-        vendor_prefix=${vendor_prefix}& \
-        name=${iglu_server_name}& \
-        priority=${priority}"
+    -d "uri=${external_iglu_uri}&apikey=${external_iglu_server_apikey}&vendor_prefix=${vendor_prefix}&name=${iglu_server_name}&priority=${priority}" \
     -u username:password
 ```
 
@@ -74,7 +70,7 @@ Return status 200 means that custom enrichment json file is placed in the enrich
 Example using `curl`:
 ```
 curl -XPOST http://${snowplow_mini_ip}/control-plane/local-iglu-apikey \
-    -d "iglu_server_apikey=${external_iglu_server_apikey}" \
+    -d "local_iglu_apikey=${new_local_iglu_apikey}" \
     -u username:password
 ```
 
@@ -91,8 +87,7 @@ __Note__: Apikey must follow the UUID format.
 Example using `curl`:
 ```
 curl -XPOST http://${snowplow_mini_ip}/control-plane/credentials \
-    -d "new_username=${new_username}& \
-        new_password=${new_password}& \
+    -d "new_username=${new_username}&new_password=${new_password}" \
     -u username:password
 ```
 
