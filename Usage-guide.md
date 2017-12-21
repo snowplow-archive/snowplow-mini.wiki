@@ -225,6 +225,8 @@ relies on additional schemas these should be uploaded to the Iglu repository.
 - Fill the vendor, name, format, version and body according to your schema in the form
 - Click `Try it out!`
 
+[Back to top](#top)
+
 <a name="iglu-external">
 
 ## 8. Adding an external Iglu repository
@@ -234,10 +236,14 @@ repository bundled with the Snowplow Mini instance as shown in 2.4, you can add 
 the Control Plane's `Add an external Iglu repository` form. Note that if you're using a static
 repository hosted on S3, you can omit providing an API key.
 
+[Back to top](#top)
+
 ## 9. Next steps
 
 If you'd like to access the Control Plane API programmatically, you can check out the
 [[Control-Plane-API]] wiki page
+
+[Back to top](#top)
 
 [kibana-discover-pic1]: img-v0.4.0/quickstart-view-data-in-kibana-1.png
 [kibana-discover-pic2]: img-v0.4.0/quickstart-view-data-in-kibana-2.png

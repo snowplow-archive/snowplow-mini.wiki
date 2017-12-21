@@ -140,8 +140,6 @@ Select the Security Group you created in Step 2.
 Press the `Launch` button and select an existing key-pair, or create a new one, if you want to be
 able to SSH onto the box.
 
-[Back to top](#top)
-
 ## 10. Next steps
 
 Now that the Snowplow Mini instance is running you're ready to check out the [[Usage-guide]].
