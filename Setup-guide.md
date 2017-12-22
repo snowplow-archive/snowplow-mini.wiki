@@ -32,20 +32,20 @@ costs, depending on the size of the EC2 instance you select.
 
 This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
-- ap-northeast-1: ami-212cd447
-- ap-northeast-2: ami-054a926b
-- ap-south-1: ami-52490d3d
-- ap-southeast-1: ami-fb5b3998
-- ap-southeast-2: ami-90b055f2
-- ca-central-1: ami-6b44fa0f
-- eu-central-1: ami-cf11bba0
-- eu-west-1: ami-9b6398e2
-- eu-west-2: ami-19c6d67d
-- sa-east-1: ami-b56615d9
-- us-east-1: ami-3e707945
-- us-east-2: ami-cbdffcae
-- us-west-1: ami-a6390dc6
-- us-west-2: ami-e3ad479b
+- ap-northeast-1: ami-0e39b268
+- ap-northeast-2: ami-7bba1b15
+- ap-south-1: ami-90377dff
+- ap-southeast-1: ami-5716782b
+- ap-southeast-2: ami-0a4cbd68
+- ca-central-1: ami-2c56ec48
+- eu-central-1: ami-d646d2b9
+- eu-west-1: ami-5841cc21
+- eu-west-2: ami-c29c85a6
+- sa-east-1: ami-cbd697a7
+- us-east-1: ami-d10742ab
+- us-east-2: ami-ddd6feb8
+- us-west-1: ami-43bdba23
+- us-west-2: ami-1410bd6c
 
 The software stack installed:
 
