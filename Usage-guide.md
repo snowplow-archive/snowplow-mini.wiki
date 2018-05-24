@@ -213,6 +213,11 @@ submit the enrichment file which you created according to this
 [wiki page](https://github.com/snowplow/snowplow/wiki/Configurable-enrichments). If the enrichment
 relies on additional schemas these should be uploaded to the Iglu repository.
 
+#### Please note:
+
+The [PII Enrichment](https://github.com/snowplow/snowplow/wiki/PII-pseudonymization-enrichment) is not compatible with this version of Snowplow Mini.
+A new version which will work with the PII enrichment is expected to be released before the 28th of May 2018.
+
 [Back to top](#top)
 
 <a name="add-schema">
