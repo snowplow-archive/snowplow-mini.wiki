@@ -2,7 +2,7 @@
 
 # Using a Snowplow Mini instance
 
-This page refers to version 0.4.0 of Snowplow Mini. It also assumes an already running Snowplow Mini
+This page refers to version 0.5.0 of Snowplow Mini. It also assumes an already running Snowplow Mini
 instance. If it is not the case, please refer to the [[Setup-guide]] page.
 
 ## Contents
@@ -215,8 +215,7 @@ relies on additional schemas these should be uploaded to the Iglu repository.
 
 #### Please note:
 
-The [PII Enrichment](https://github.com/snowplow/snowplow/wiki/PII-pseudonymization-enrichment) is not compatible with this version of Snowplow Mini.
-A new version which will work with the PII enrichment is expected to be released before the 28th of May 2018.
+`0.5.0` is the first Snowplow Mini version compatible with the [PII Enrichment](https://github.com/snowplow/snowplow/wiki/PII-pseudonymization-enrichment).
 
 [Back to top](#top)
 

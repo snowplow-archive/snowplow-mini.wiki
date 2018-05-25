@@ -2,7 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.4.0 of Snowplow Mini.
+This page refers to version 0.5.0 of Snowplow Mini.
 
 ## Contents
 
@@ -32,25 +32,25 @@ costs, depending on the size of the EC2 instance you select.
 
 This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
-- ap-northeast-1: ami-0e39b268
-- ap-northeast-2: ami-7bba1b15
-- ap-south-1: ami-90377dff
-- ap-southeast-1: ami-5716782b
-- ap-southeast-2: ami-0a4cbd68
-- ca-central-1: ami-2c56ec48
-- eu-central-1: ami-d646d2b9
-- eu-west-1: ami-5841cc21
-- eu-west-2: ami-c29c85a6
-- sa-east-1: ami-cbd697a7
-- us-east-1: ami-d10742ab
-- us-east-2: ami-ddd6feb8
-- us-west-1: ami-43bdba23
-- us-west-2: ami-1410bd6c
+- ap-northeast-1: ami-e129d29e
+- ap-northeast-2: ami-2b812a45
+- ap-south-1: ami-206c424f
+- ap-southeast-1: ami-4029173c
+- ap-southeast-2: ami-49d5072b
+- ca-central-1: ami-7fef6c1b
+- eu-central-1: ami-72e8dd99
+- eu-west-1: ami-eae7dd93
+- eu-west-2: ami-9412fef3
+- sa-east-1: ami-a60e57ca
+- us-east-1: ami-83b7defc
+- us-east-2: ami-135e6176
+- us-west-1: ami-54405a34
+- us-west-2: ami-ab0a70d3
 
 The software stack installed:
 
 * Snowplow Stream Collector 0.11.0
-* Snowplow Stream Enrich 0.12.0
+* Snowplow Stream Enrich NSQ 0.16.1
 * Snowplow Elasticsearch Sink 0.10.1
 * Snowplow Iglu Server 0.2.0
 * Elasticsearch 1.7.5
@@ -91,7 +91,7 @@ For OutBound you can leave the default to allow everything out.
 ## 3. Choose AMI
 
 In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
-In the search bar enter `snowplow-mini-0.4.0` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.5.0` to find the needed AMI and then select it.
 
 <a name="instance-type">
 
@@ -149,5 +149,3 @@ Now that the Snowplow Mini instance is running you're ready to check out the [[U
 [snowplow-mini-topology]: img-v0.4.0/snowplow-mini-topology.jpg
 [security-group-setup]: img-v0.4.0/security-groups-setup.png
 [configure-instance]: img-v0.4.0/configure-instance.png
-[nslookup-stackoverflow]: https://stackoverflow.com/a/3963097
-
