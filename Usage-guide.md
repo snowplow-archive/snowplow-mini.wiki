@@ -2,25 +2,32 @@
 
 # Using a Snowplow Mini instance
 
-This page refers to version 0.5.0 of Snowplow Mini. It also assumes an already running Snowplow Mini
+This page refers to version 0.6.0 of Snowplow Mini. It also assumes an already running Snowplow Mini
 instance. If it is not the case, please refer to the [[Setup-guide]] page.
 
 ## Contents
 
-- 1. [Overview](#overview)
-- 2. [First time usage](#first-time)
-  - 2.1 [Connecting to the instance for the first time](#connecting)
-  - 2.2 [Changing the super API key for the Iglu schema registry](#iglu-api-key)
-  - 2.3 [Generating a pair of read/write API keys for the local Iglu schema registry](#rw-api-key)
-  - 2.4 [Copying your Iglu repository to Snowplow Mini (optional)](#iglu-copy)
-  - 2.5 [Setting up HTTPS (optional)](#https)
-- 3. [Sending events to Snowplow Mini](#sending)
-- 4. [Accessing the Elasticsearch API](#es)
-- 5. [Viewing the data in Kibana](#kibana)
-- 6. [Uploading custom enrichments](#enrichments)
-- 7. [Adding a custom schema](#add-schema)
-- 8. [Adding an external Iglu repository](#iglu-external)
-- 9. [Next steps](#next)
+  - [1. Overview](#1-overview)
+  - [2. First time usage](#2-first-time-usage)
+    - [2.1 Connecting to the instance for the first time](#21-connecting-to-the-instance-for-the-first-time)
+    - [2.2 Changing the super API key for the local Iglu schema registry](#22-changing-the-super-api-key-for-the-local-iglu-schema-registry)
+    - [2.3 Generating a pair of read/write API keys for the local Iglu schema registry](#23-generating-a-pair-of-readwrite-api-keys-for-the-local-iglu-schema-registry)
+    - [2.4 Copying your Iglu repository to Snowplow Mini (optional)](#24-copying-your-iglu-repository-to-snowplow-mini-optional)
+    - [2.5 Setting up HTTPS (optional)](#25-setting-up-https-optional)
+    - [2.6 Setting baseURL for Swagger UI (optional)](#26-setting-baseurl-for-swagger-ui)
+  - [3. Sending events to Snowplow Mini](#3-sending-events-to-snowplow-mini)
+    - [3.1 Example events](#31-example-events)
+    - [3.2 Events from tracker](#32-events-from-tracker)
+  - [4. Accessing the Elasticsearch API](#4-accessing-the-elasticsearch-api)
+  - [5. Viewing the data in Kibana](#5-viewing-the-data-in-kibana)
+    - [5.1 Index patterns](#51-index-patterns)
+    - [5.2 Discover your data](#52-discover-your-data)
+  - [6. Uploading custom enrichments](#6-uploading-custom-enrichments)
+      - [Please note:](#please-note)
+  - [7. Adding a custom schema](#7-adding-a-custom-schema)
+  - [8. Adding an external Iglu repository](#8-adding-an-external-iglu-repository)
+  - [9. Using an external Postgres instance](#9-using-an-external-postgres-instance)
+  - [10. Next steps](#10-next-steps)
 
 <a name="overview">
 
@@ -133,6 +140,26 @@ If you want to use HTTPS to connect to Snowplow Mini, you need to submit a domai
 Control Plane. Make sure that the domain name you submit is redirected to the IP of the server
 Snowplow Mini is running from.
 
+<a name="swagger-ui">
+
+### 2.6 Setting baseURL for Swagger UI (optional)
+
+Behind the scenes, Snowplow Mini 0.6.0 uses Iglu Server 0.3.0 which [introduced][iglu-r9-server-improvements] a new configuration parameter, `repo-server.baseURL` for Swagger UI to function properly.
+
+This is an optional step as you may want to interact with Iglu Server through other channels, e.g. `cURL`.
+
+If you'd like to use Swagger UI, you need to follow rest of this section.
+
+Browse to Control plane tab on home page and you should see `Upload Iglu Server config file:` form towards top of the page.
+
+Save Iglu Server [configuration][iglu-config].
+
+Set `repo-server.baseURL` to Snowplow Mini's public DNS, i.e. deployment address. Note that you should omit the protocol (i.e. http(s)://), because Swagger UI will automatically prepend that. You should also append `/iglu-server`. Note that there is no trailing slash.
+
+For example, if your deployment address is http://my-iglu-server.com then your `baseURL` should be `my-iglu-server.com/iglu-server`.
+
+Upload the file through Control Plane. A notification `Uploaded successfully` should appear at right top of the page. Now Swagger UI is ready for use.
+
 [Back to top](#top)
 
 <a name="sending">
@@ -147,8 +174,8 @@ An easy way to quickly send a few test events is to use our example web page.
 
 1. Open up the Snowplow Mini UI at: `http://<public dns>/home`
 2. Login with username and password which you choose in step 2.1
-2. Select the `Example Events` tab
-3. Press the event triggering buttons on the page!
+3. Select the `Example Events` tab
+4. Press the event triggering buttons on the page!
 
 ### 3.2 Events from tracker
 
@@ -210,6 +237,8 @@ You can then inspect the individual event data in the UI below:
 
 ## 6. Uploading custom enrichments
 
+**Important Warning**: PII Stream is not surfaced at the moment!
+
 You can add new custom enrichments via the Control Plane tab. The only thing you have to do is
 submit the enrichment file which you created according to this
 [wiki page](https://github.com/snowplow/snowplow/wiki/Configurable-enrichments). If the enrichment
@@ -244,7 +273,34 @@ repository hosted on S3, you can omit providing an API key.
 
 [Back to top](#top)
 
-## 9. Next steps
+<a name="external-postgres">
+
+## 9. Using an external Postgres instance
+
+Browse to Control plane tab on home page and you should see `Upload Iglu Server config file:` form towards top of the page.
+
+Save Iglu Server [configuration][iglu-config].
+
+Update postgres connection settings per your external Postgres connection information.
+
+Upload the file through Control Plane. A notification `Uploaded successfully` should appear at right top of the page.
+
+Assuming it is a clean and fresh Postgres instance, a super apikey must be inserted. Since Control Plane offers adding apikey to only local Postgres, you need to insert your apikey to your external Postgres through a client, e.g. psql or pgAdmin.
+
+A sample command would be as following;
+
+```
+psql -h "mydbinstance.cpabi3dq48u3.eu-west-2.rds.amazonaws.com" -p 5432 -d iglu -U snowplow \
+-c "insert into apikeys(uid, vendor_prefix, permission, createdat) values ('1d9c7e70-012b-11e8-ba89-0ed5f89f718b', '*', 'super', current_timestamp);"
+```
+
+Also, for Iglu Resolver to work, you should send this apikey through `Add apikey for local Iglu Server:` form under Control Plane tab.
+
+Now, this external Postgres is ready to be used.
+
+[Back to top](#top)
+
+## 10. Next steps
 
 If you'd like to access the Control Plane API programmatically, you can check out the
 [[Control-Plane-API]] wiki page
@@ -254,3 +310,9 @@ If you'd like to access the Control Plane API programmatically, you can check ou
 [kibana-discover-pic1]: img-v0.4.0/quickstart-view-data-in-kibana-1.png
 [kibana-discover-pic2]: img-v0.4.0/quickstart-view-data-in-kibana-2.png
 [kibana-discover-pic3]: img-v0.4.0/quickstart-view-data-in-kibana-3.png
+
+[iglu-config]: https://github.com/snowplow/snowplow-mini/blob/master/provisioning/resources/configs/iglu-server.conf
+
+[iglu-r9-server-improvements]: https://snowplowanalytics.com/blog/2018/04/19/iglu-r9-bulls-eye-released/#server-improvements
+
+[iglu-r9-upgrading]: https://snowplowanalytics.com/blog/2018/04/19/iglu-r9-bulls-eye-released/#upgrading

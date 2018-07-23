@@ -1,7 +1,9 @@
 <a name="top" />
 
-This page refers to version 0.2.0 of the Control Plane API, documentation for version 0.1.0 is
-available in [[Control-Plane-API-0.1.0]].
+This page refers to version 0.2.1 of the Control Plane API.
+
+Documentation for version 0.1.0 is available in [[Control-Plane-API-0.1.0]].
+Documentation for version 0.2.0 is available in [[Control-Plane-API-0.2.0]].
 
 # Control Plane API 
 
@@ -123,5 +125,20 @@ curl -XGET http://${snowplow_mini_ip}/control-plane/version \
 ```
 
 Returns version of the running Snowplow Mini instance.
+
+#### 2.8 Uploading Iglu Server configuration (baseURL & external Postgres)
+
+    /control-plane/iglu-config
+
+Example using `curl`:
+```
+curl http://${snowplow_mini_ip}/control-plane/iglu-config \
+    -F "igluserverhocon=@${path_of_the_iglu_server_config}" \
+    -u username:password
+```
+
+Uploads Iglu Server configuration file and restarts the Iglu Server to activate uploaded configuration.
+
+Return status 200 means that configuration is uploaded and Iglu Server is restarted successfully.
 
 [Back to top](#top)
