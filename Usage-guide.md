@@ -54,6 +54,8 @@ You __should__ change these default credentials to something to your liking by g
 Plane tab (the last one) and fill the "Change username and password for basic http authentication"
 form towards the bottom.
 
+**Note that only alphanumeric passwords are supported.**
+
 You will then be prompted for those new credentials.
 
 <a name="iglu-api-key">
