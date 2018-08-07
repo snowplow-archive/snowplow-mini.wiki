@@ -84,7 +84,7 @@ To decide on which size of Snowplow Mini to choose, read on.
 
 ### large & xlarge & xxlarge
 
-Until today, Snowplow Mini was being used inside AWS `t2.large`, `n1-standard-2` in GCP, instances and it served well for demonstration purposes. However, we observed that Snowplow Mini started exceeding its initial motivation and machine resources started to become an obstacle, causing issues with Elasticsearch etc. This is why, `0.6.0` is available at 3 different sizes.
+Until today, Snowplow Mini was being used inside AWS `t2.medium`, `n1-standard-1` in GCP, instances and it served well for demonstration purposes. However, we observed that Snowplow Mini started exceeding its initial motivation and machine resources started to become an obstacle, causing issues with Elasticsearch etc. This is why, `0.6.0` is available at 3 different sizes.
 
 * `large` : Same image published so far. Elasticsearch has `4g` heap size and Snowplow apps has `0.5g` heap size. Recommended machine RAM is `8g`.
 * `xlarge` : Double the large image. Elasticsearch has `8g` heap size and Snowplow apps has `1.5g` heap size. Recommended machine RAM is `16g`.
