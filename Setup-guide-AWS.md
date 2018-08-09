@@ -50,54 +50,54 @@ This service is available as an EC2 image within the AWS Community AMIs in the f
 
 **large**
 
-- ap-northeast-1: ami-0fd6a4c05cc1eb9da
-- ap-northeast-2: ami-08adf7d0b86dddfd4
-- ap-south-1: ami-0f8218d30a430cd1f
-- ap-southeast-1: ami-0941a0715b2814c19
-- ap-southeast-2: ami-5d22823f
-- ca-central-1: ami-7576fb11
-- eu-central-1: ami-02b2b9bfe840c6f65
-- eu-west-1: ami-0813d2c758117f626
-- eu-west-2: ami-ced025a9
-- sa-east-1: ami-079c82f8ffb40ef85
-- us-east-1: ami-341b004b
-- us-east-2: ami-0b9c596082f8ae4df
-- us-west-1: ami-1011fe73
-- us-west-2: ami-8f93b4f7
+- ap-northeast-1: ami-0a0ac33e5caea540d
+- ap-northeast-2: ami-0af1974ab4228ad6e
+- ap-south-1: ami-01307622247c5179b
+- ap-southeast-1: ami-08248abc830f08af4
+- ap-southeast-2: ami-b7d576d5
+- ca-central-1: ami-a3028fc7
+- eu-central-1: ami-066dc65768a022be9
+- eu-west-1: ami-0029aa1a50b1bf4a8
+- eu-west-2: ami-8d2dd8ea
+- sa-east-1: ami-02e595e3c10ad4800
+- us-east-1: ami-09e9b4ba16b4682a4
+- us-east-2: ami-0602b1a675bc063bd
+- us-west-1: ami-41b95722
+- us-west-2: ami-b890b6c0
 
 **xlarge**
 
-- ap-northeast-1: ami-0081e58740ab8b4b6
-- ap-northeast-2: ami-0901738aced9b577d
-- ap-south-1: ami-0f36aa55f4c529e87
-- ap-southeast-1: ami-041c1d8bdc7ca2230
-- ap-southeast-2: ami-7a268618
-- ca-central-1: ami-9a74f9fe
-- eu-central-1: ami-0e743865aae1dfb10
-- eu-west-1: ami-028a203c82718be38
-- eu-west-2: ami-8bdd28ec
-- sa-east-1: ami-088aceb11ae4e6681
-- us-east-1: ami-a4170cdb
-- us-east-2: ami-0d9c7adeb8e5f5919
-- us-west-1: ami-386d825b
-- us-west-2: ami-0190b779
+- ap-northeast-1: ami-0e791ef9b00a86631
+- ap-northeast-2: ami-04f66ae6e25b1ba44
+- ap-south-1: ami-004ad8bfd15ed1b9b
+- ap-southeast-1: ami-08134a68e353058bb
+- ap-southeast-2: ami-62db7800
+- ca-central-1: ami-d7028fb3
+- eu-central-1: ami-07de0eadf1a5f4783
+- eu-west-1: ami-0632c2bf62868f264
+- eu-west-2: ami-3622d751
+- sa-east-1: ami-05cc714eaaa1512be
+- us-east-1: ami-099c8cd9f5e7b1e66
+- us-east-2: ami-087cb85849ace1b60
+- us-west-1: ami-b3b856d0
+- us-west-2: ami-379cba4f
 
 **xxlarge**
 
-- ap-northeast-1: ami-04f862ac5175d41e4
-- ap-northeast-2: ami-0559df95a066f4bf8
-- ap-south-1: ami-075ed382862d3111b
-- ap-southeast-1: ami-0d064c7b8a294140f
-- ap-southeast-2: ami-8f2787ed
-- ca-central-1: ami-b861ecdc
-- eu-central-1: ami-09f753f8729adfd1d
-- eu-west-1: ami-0cb1494b6490d1be9
-- eu-west-2: ami-f5d72292
-- sa-east-1: ami-0aa451d005cfe3994
-- us-east-1: ami-62170c1d
-- us-east-2: ami-02dce718eccba2196
-- us-west-1: ami-0e6a856d
-- us-west-2: ami-659eb91d
+- ap-northeast-1: ami-0ed18ac715373f655
+- ap-northeast-2: ami-03d93b4b24e65cd49
+- ap-south-1: ami-092a43af8b9cab958
+- ap-southeast-1: ami-03af409aad0cb6f32
+- ap-southeast-2: ami-e6d47784
+- ca-central-1: ami-051c9161
+- eu-central-1: ami-002199214c40803cc
+- eu-west-1: ami-0895bc0b2a2cdacbc
+- eu-west-2: ami-df2fdab8
+- sa-east-1: ami-0955c923a70d1fa97
+- us-east-1: ami-047a036b175227385
+- us-east-2: ami-0abbe14666d04cf25
+- us-west-1: ami-4baa4428
+- us-west-2: ami-c79bbdbf
 
 The software stack installed:
 
