@@ -48,56 +48,22 @@ Until today, Snowplow Mini was being used inside AWS `t2.medium`, `n1-standard-1
 
 This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
-**large**
-
-- ap-northeast-1: ami-0a0ac33e5caea540d
-- ap-northeast-2: ami-0af1974ab4228ad6e
-- ap-south-1: ami-01307622247c5179b
-- ap-southeast-1: ami-08248abc830f08af4
-- ap-southeast-2: ami-b7d576d5
-- ca-central-1: ami-a3028fc7
-- eu-central-1: ami-066dc65768a022be9
-- eu-west-1: ami-0029aa1a50b1bf4a8
-- eu-west-2: ami-8d2dd8ea
-- sa-east-1: ami-02e595e3c10ad4800
-- us-east-1: ami-09e9b4ba16b4682a4
-- us-east-2: ami-0602b1a675bc063bd
-- us-west-1: ami-41b95722
-- us-west-2: ami-b890b6c0
-
-**xlarge**
-
-- ap-northeast-1: ami-0e791ef9b00a86631
-- ap-northeast-2: ami-04f66ae6e25b1ba44
-- ap-south-1: ami-004ad8bfd15ed1b9b
-- ap-southeast-1: ami-08134a68e353058bb
-- ap-southeast-2: ami-62db7800
-- ca-central-1: ami-d7028fb3
-- eu-central-1: ami-07de0eadf1a5f4783
-- eu-west-1: ami-0632c2bf62868f264
-- eu-west-2: ami-3622d751
-- sa-east-1: ami-05cc714eaaa1512be
-- us-east-1: ami-099c8cd9f5e7b1e66
-- us-east-2: ami-087cb85849ace1b60
-- us-west-1: ami-b3b856d0
-- us-west-2: ami-379cba4f
-
-**xxlarge**
-
-- ap-northeast-1: ami-0ed18ac715373f655
-- ap-northeast-2: ami-03d93b4b24e65cd49
-- ap-south-1: ami-092a43af8b9cab958
-- ap-southeast-1: ami-03af409aad0cb6f32
-- ap-southeast-2: ami-e6d47784
-- ca-central-1: ami-051c9161
-- eu-central-1: ami-002199214c40803cc
-- eu-west-1: ami-0895bc0b2a2cdacbc
-- eu-west-2: ami-df2fdab8
-- sa-east-1: ami-0955c923a70d1fa97
-- us-east-1: ami-047a036b175227385
-- us-east-2: ami-0abbe14666d04cf25
-- us-west-1: ami-4baa4428
-- us-west-2: ami-c79bbdbf
+|         | L / t2.large         |    XL / t2.xlarge  | XXL / t2.xxlarge
+| ------------- |:-------------:| :-----:| :---: |
+| ap-northeast-1    | ami-0a0ac33e5caea540d | ami-0e791ef9b00a86631 | ami-0ed18ac715373f655
+| ap-northeast-2    | ami-0af1974ab4228ad6e | ami-04f66ae6e25b1ba44 | ami-03d93b4b24e65cd49
+| ap-south-1        | ami-01307622247c5179b | ami-004ad8bfd15ed1b9b | ami-092a43af8b9cab958
+| ap-southeast-1    | ami-08248abc830f08af4 | ami-08134a68e353058bb | ami-03af409aad0cb6f32
+| ap-southeast-2    | ami-b7d576d5          | ami-62db7800          | ami-e6d47784
+| ca-central-1      | ami-a3028fc7          | ami-d7028fb3          | ami-051c9161
+| eu-central-1      | ami-066dc65768a022be9 | ami-07de0eadf1a5f4783 | ami-002199214c40803cc
+| eu-west-1         | ami-0029aa1a50b1bf4a8 | ami-0632c2bf62868f264 | ami-0895bc0b2a2cdacbc
+| eu-west-2         | ami-8d2dd8ea          | ami-3622d751          | ami-df2fdab8
+| sa-east-1         | ami-02e595e3c10ad4800 | ami-05cc714eaaa1512be | ami-0955c923a70d1fa97
+| us-east-1         | ami-09e9b4ba16b4682a4 | ami-099c8cd9f5e7b1e66 | ami-047a036b175227385
+| us-east-2         | ami-0602b1a675bc063bd | ami-087cb85849ace1b60 | ami-0abbe14666d04cf25
+| us-west-1         | ami-41b95722          | ami-b3b856d0          | ami-4baa4428
+| us-west-2         | ami-b890b6c0          | ami-379cba4f          | ami-c79bbdbf
 
 The software stack installed:
 
@@ -144,14 +110,17 @@ For OutBound you can leave the default to allow everything out.
 ## 3. Choose AMI
 
 In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
-In the search bar enter `snowplow-mini-0.5.0` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.6.0` to find the needed AMI and then select it.
 
 <a name="instance-type">
 
 ## 4. Choose Instance Type
 
-As we are going to be running several applications in unison we recommend to use a `t2.medium` or
-larger.
+`0.6.0` AMI names expilicitly specifies which instance type to use.
+
+`0.6.0-large` needs `t2.large`
+`0.6.0-xlarge` needs `t2.xlarge`
+`0.6.0-xxlarge` needs `t2.2xlarge`
 
 <a name="instance-config">
 
@@ -170,7 +139,11 @@ option.
 Depending on how long you intend to run Snowplow Mini and how much data you intend to send/store you
 will need to change the size of the block store accordingly.
 
-For basic testing and debugging 8Gb should suffice.
+For basic testing and debugging;
+
+- 20-50 Gb should suffice for `large`
+- 50-100 Gb should suffice for `xlarge`
+- 100-200 Gb should suffice for `xxlarge`
 
 We also recommend changing the `Volume Type` to GP2 from Magnetic for a smoother experience.
 
