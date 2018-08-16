@@ -56,7 +56,7 @@ To use them within GCP console, you need to import into your GCP project. You ca
 
 Browse [GCP docs][gcp-quickstart] to get started with `gcloud`.
 
-Assuming you have `gcloud` setup and configured for your GCP project, use `gcloud`'s [`import`][gcloud-import] command to import a tarball of your choice into your GCP project.
+Assuming you have `gcloud` setup and configured for your GCP project, use `gcloud`'s [`create`][gcloud-create] command to import a tarball of your choice into your GCP project.
 
 A sample usage would be as following.
 
@@ -74,7 +74,7 @@ Note that `imported-sp-mini` is a name of your choice for destination image and 
 | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-0-large-1533642312.tar.gz      | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-0-xlarge-1533643449.tar.gz | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-0-xxlarge-1533644125.tar.gz |
 
 
-You can find more about `gcloud compute images create` command [here][gcloud-import] for additional parameters.
+You can find more about `gcloud compute images create` command [here][gcloud-create] for additional parameters.
 
 After importing our tarball of your choice into your project, you should see it under `Images` on `Compute Engine`. 
 
@@ -134,5 +134,5 @@ Do you have any issues with setup on GCP? Reach us at [gitter channel][gitter].
 [gitter]: https://gitter.im/snowplow/snowplow-mini
 
 [gcp-quickstart]: https://cloud.google.com/sdk/docs/quickstarts
-[gcloud-import]: https://cloud.google.com/sdk/gcloud/reference/compute/images/import
+[gcloud-create]: https://cloud.google.com/sdk/gcloud/reference/compute/images/create
 [gcloud-export]: https://cloud.google.com/sdk/gcloud/reference/compute/images/export
