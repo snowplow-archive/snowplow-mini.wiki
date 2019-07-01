@@ -2,7 +2,7 @@
 
 # Using a Snowplow Mini instance
 
-This page refers to version 0.6.0 of Snowplow Mini. It also assumes an already running Snowplow Mini
+This page refers to version 0.6.0 & 0.6.1 of Snowplow Mini. It also assumes an already running Snowplow Mini
 instance. If it is not the case, please refer to the [[Setup-guide]] page.
 
 ## Contents

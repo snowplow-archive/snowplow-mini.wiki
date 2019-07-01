@@ -2,7 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.6.0 of Snowplow Mini Setup Guide for Amazon Web Services.
+This page refers to version 0.6.1 of Snowplow Mini Setup Guide for Amazon Web Services.
 
 If you want to learn about Snowplow Mini setup on GCP, visit [[Setup-guide-GCP]].
 
@@ -39,7 +39,7 @@ To decide on which size of Snowplow Mini to choose, read on.
 
 ### large & xlarge & xxlarge
 
-Until today, Snowplow Mini was being used inside AWS `t2.medium`, `n1-standard-1` in GCP, instances and it served well for demonstration purposes. However, we observed that Snowplow Mini started exceeding its initial motivation and machine resources started to become an obstacle, causing issues with Elasticsearch etc. This is why, `0.6.0` is available at 3 different sizes.
+Until `0.6.0`, Snowplow Mini was being used inside AWS `t2.medium`, `n1-standard-1` in GCP, instances and it served well for demonstration purposes. However, we observed that Snowplow Mini started exceeding its initial motivation and machine resources started to become an obstacle, causing issues with Elasticsearch etc. This is why, Mini is available at 3 different sizes.
 
 * `large` : Same image published so far. Elasticsearch has `4g` heap size and Snowplow apps has `0.5g` heap size. Recommended machine RAM is `8g`.
 * `xlarge` : Double the large image. Elasticsearch has `8g` heap size and Snowplow apps has `1.5g` heap size. Recommended machine RAM is `16g`.
@@ -48,27 +48,27 @@ Until today, Snowplow Mini was being used inside AWS `t2.medium`, `n1-standard-1
 
 This service is available as an EC2 image within the AWS Community AMIs in the following regions:
 
-|         | L / t2.large         |    XL / t2.xlarge  | XXL / t2.xxlarge
-| ------------- |:-------------:| :-----:| :---: |
-| ap-northeast-1    | ami-0a0ac33e5caea540d | ami-0e791ef9b00a86631 | ami-0ed18ac715373f655
-| ap-northeast-2    | ami-0af1974ab4228ad6e | ami-04f66ae6e25b1ba44 | ami-03d93b4b24e65cd49
-| ap-south-1        | ami-01307622247c5179b | ami-004ad8bfd15ed1b9b | ami-092a43af8b9cab958
-| ap-southeast-1    | ami-08248abc830f08af4 | ami-08134a68e353058bb | ami-03af409aad0cb6f32
-| ap-southeast-2    | ami-b7d576d5          | ami-62db7800          | ami-e6d47784
-| ca-central-1      | ami-a3028fc7          | ami-d7028fb3          | ami-051c9161
-| eu-central-1      | ami-066dc65768a022be9 | ami-07de0eadf1a5f4783 | ami-002199214c40803cc
-| eu-west-1         | ami-0029aa1a50b1bf4a8 | ami-0632c2bf62868f264 | ami-0895bc0b2a2cdacbc
-| eu-west-2         | ami-8d2dd8ea          | ami-3622d751          | ami-df2fdab8
-| sa-east-1         | ami-02e595e3c10ad4800 | ami-05cc714eaaa1512be | ami-0955c923a70d1fa97
-| us-east-1         | ami-09e9b4ba16b4682a4 | ami-099c8cd9f5e7b1e66 | ami-047a036b175227385
-| us-east-2         | ami-0602b1a675bc063bd | ami-087cb85849ace1b60 | ami-0abbe14666d04cf25
-| us-west-1         | ami-41b95722          | ami-b3b856d0          | ami-4baa4428
-| us-west-2         | ami-b890b6c0          | ami-379cba4f          | ami-c79bbdbf
+|                   |   large / t2.large    |   xlarge / t2.xlarge  |  xxlarge / t2.xxlarge
+| ----------------- |:---------------------:| :--------------------:| :------------------: |
+| ap-northeast-1    | ami-00aa20e47e9ac6fa2 | ami-032cc7aabc5a86534 | ami-07aa95032a39aee39
+| ap-northeast-2    | ami-0eefd213a88c7675c | ami-058a18c59f4c4c49c | ami-09de4efcdbcb5cd21
+| ap-south-1        | ami-0c3a2eb71df00b0c7 | ami-048794ac901cca67c | ami-0d35cadf961e41edc
+| ap-southeast-1    | ami-0aa5f2a006d0da8c6 | ami-0ddf43a2792c9c1ea | ami-0d278265fb7442fb0
+| ap-southeast-2    | ami-09ed30ab1cdcbad5d | ami-0af8a3d6ad3a8bac7 | ami-05f8133382ed20753
+| ca-central-1      | ami-02c1ed0a0e5f7d36c | ami-05cc5844fec948184 | ami-0768093c29d451758
+| eu-central-1      | ami-0cfec76723b8d2814 | ami-072e37fed2c431f84 | ami-05b78fb7b858a49b3
+| eu-west-1         | ami-0036d7f7a4bbd4a2c | ami-0737cf4b0d4000ccf | ami-031fb9073d972bf1b
+| eu-west-2         | ami-0e7d385ae12a4ef94 | ami-0ecc2301d5587915a | ami-09643a14d5f1d445c
+| sa-east-1         | ami-0d4e5bab166565154 | ami-0c0c6c36a346c3479 | ami-0ec70d173842069f2
+| us-east-1         | ami-01ac3f142160a3c48 | ami-0ea0827d864149216 | ami-077d3ff2a22f3f2a9
+| us-east-2         | ami-0bda7cda6af79b8c8 | ami-072ca01c3acbb1a84 | ami-0342c2e4f4e0da7a6
+| us-west-1         | ami-02b6fd32597e8ed56 | ami-0a510c46c7de41609 | ami-0ab763155b00e1cc2
+| us-west-2         | ami-01a8196dc9db1ae8e | ami-06f298aa23293d637 | ami-0efce9815a0be2aca
 
 The software stack installed:
 
 * Snowplow Stream Collector NSQ 0.13.0
-* Snowplow Stream Enrich NSQ 0.18.0
+* Snowplow Stream Enrich NSQ 0.21.0
 * Snowplow Elasticsearch Loader 0.10.2
 * Snowplow Iglu Server 0.3.0
 * Elasticsearch-OSS 6.3.1
@@ -110,17 +110,17 @@ For OutBound you can leave the default to allow everything out.
 ## 3. Choose AMI
 
 In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
-In the search bar enter `snowplow-mini-0.6.0` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.6.1` to find the needed AMI and then select it.
 
 <a name="instance-type">
 
 ## 4. Choose Instance Type
 
-`0.6.0` AMI names expilicitly specifies which instance type to use.
+`0.6.1` AMI names expilicitly specifies which instance type to use.
 
-`0.6.0-large` needs `t2.large`
-`0.6.0-xlarge` needs `t2.xlarge`
-`0.6.0-xxlarge` needs `t2.2xlarge`
+`0.6.1-large` needs `t2.large`
+`0.6.1-xlarge` needs `t2.xlarge`
+`0.6.1-xxlarge` needs `t2.2xlarge`
 
 <a name="instance-config">
 
