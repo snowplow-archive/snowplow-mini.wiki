@@ -285,18 +285,46 @@ Update postgres connection settings per your external Postgres connection inform
 
 Upload the file through Control Plane. A notification `Uploaded successfully` should appear at right top of the page.
 
-Assuming it is a clean and fresh Postgres instance, a super apikey must be inserted. Since Control Plane offers adding apikey to only local Postgres, you need to insert your apikey to your external Postgres through a client, e.g. psql or pgAdmin.
+Assuming it is a clean and fresh Postgres instance, 2 tables, `apikeys` and `schemas`, are to be created by you.
 
-A sample command would be as following;
+Let's create `apikeys` table.
 
 ```
-psql -h "mydbinstance.cpabi3dq48u3.eu-west-2.rds.amazonaws.com" -p 5432 -d iglu -U snowplow \
--c "insert into apikeys(uid, vendor_prefix, permission, createdat) values ('1d9c7e70-012b-11e8-ba89-0ed5f89f718b', '*', 'super', current_timestamp);"
+$ psql -h "mydbinstance.cyb6dd6wajhe.us-east-1.rds.amazonaws.com" -p 5432 -d iglu -U snowplow << EOF
+> CREATE TABLE public.apikeys (uid uuid NOT NULL, vendor_prefix character varying(200) NOT NULL, permission character varying(20) DEFAULT 'read'::character varying NOT NULL, createdat timestamp without time zone NOT NULL);
+> ALTER TABLE public.apikeys OWNER TO snowplow;
+> ALTER TABLE ONLY public.apikeys ADD CONSTRAINT apikeys_pkey PRIMARY KEY (uid);
+> EOF
 ```
 
-Also, for Iglu Resolver to work, you should send this apikey through `Add apikey for local Iglu Server:` form under Control Plane tab.
+Instead of executing multiple psql commands with each of these commands, this is a workaround to execute multiple commands at single psql command.
 
-Now, this external Postgres is ready to be used.
+`>` is printed by psql after entering each line. After entering above 3 lines as input to psql, hit `EOF` keyboard combination or enter `EOF` text and `Password for user snowplow:` will appear and then we input our password.
+
+Let's create `schemas` table similarly.
+
+```
+$ psql -h "mydbinstance.cyb6dd6wajhe.us-east-1.rds.amazonaws.com" -p 5432 -d iglu -U snowplow << EOF
+> CREATE TABLE public.schemas (schemaid integer NOT NULL, vendor character varying(200) NOT NULL, name character varying(50) NOT NULL, format character varying(50) NOT NULL, version character varying(50) NOT NULL, schema text NOT NULL, createdat timestamp without time zone NOT NULL, updatedat timestamp without time zone NOT NULL, ispublic boolean NOT NULL);
+> ALTER TABLE public.schemas OWNER TO snowplow;
+> CREATE SEQUENCE public.schemas_schemaid_seq START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE CACHE 1;
+> ALTER TABLE public.schemas_schemaid_seq OWNER TO snowplow;
+> ALTER SEQUENCE public.schemas_schemaid_seq OWNED BY public.schemas.schemaid;
+> ALTER TABLE ONLY public.schemas ALTER COLUMN schemaid SET DEFAULT nextval('public.schemas_schemaid_seq'::regclass);
+> ALTER TABLE ONLY public.schemas ADD CONSTRAINT schemas_pkey PRIMARY KEY (schemaid);
+> EOF
+```
+
+Now that we have our tables, we need to insert a super api key into `apikeys` table.
+
+```
+psql -h "mydbinstance.cyb6dd6wajhe.us-east-1.rds.amazonaws.com" -p 5432 -d iglu -U snowplow \
+-c "insert into apikeys(uid, vendor_prefix, permission, createdat) values ('8de87fb0-8b8c-4c3a-b30e-6c425bf9d268', '*', 'super', current_timestamp);"
+```
+
+Last step, for Iglu Resolver to work, you should send this apikey through `Add apikey for local Iglu Server:` form under Control Plane tab.
+
+Now, this external Postgres is ready to be used. The schemas uploaded to Iglu Server will reside in this external Postgres instance.
 
 [Back to top](#top)
 
