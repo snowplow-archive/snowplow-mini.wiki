@@ -2,7 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.6.1 of Snowplow Mini Setup Guide for Amazon Web Services.
+This page refers to version 0.6.2 of Snowplow Mini Setup Guide for Amazon Web Services.
 
 If you want to learn about Snowplow Mini setup on GCP, visit [[Setup-guide-GCP]].
 
@@ -50,20 +50,20 @@ This service is available as an EC2 image within the AWS Community AMIs in the f
 
 |                   |   large / t2.large    |   xlarge / t2.xlarge  |  xxlarge / t2.xxlarge
 | ----------------- |:---------------------:| :--------------------:| :------------------: |
-| ap-northeast-1    | ami-00aa20e47e9ac6fa2 | ami-032cc7aabc5a86534 | ami-07aa95032a39aee39
-| ap-northeast-2    | ami-0eefd213a88c7675c | ami-058a18c59f4c4c49c | ami-09de4efcdbcb5cd21
-| ap-south-1        | ami-0c3a2eb71df00b0c7 | ami-048794ac901cca67c | ami-0d35cadf961e41edc
-| ap-southeast-1    | ami-0aa5f2a006d0da8c6 | ami-0ddf43a2792c9c1ea | ami-0d278265fb7442fb0
-| ap-southeast-2    | ami-09ed30ab1cdcbad5d | ami-0af8a3d6ad3a8bac7 | ami-05f8133382ed20753
-| ca-central-1      | ami-02c1ed0a0e5f7d36c | ami-05cc5844fec948184 | ami-0768093c29d451758
-| eu-central-1      | ami-0cfec76723b8d2814 | ami-072e37fed2c431f84 | ami-05b78fb7b858a49b3
-| eu-west-1         | ami-0036d7f7a4bbd4a2c | ami-0737cf4b0d4000ccf | ami-031fb9073d972bf1b
-| eu-west-2         | ami-0e7d385ae12a4ef94 | ami-0ecc2301d5587915a | ami-09643a14d5f1d445c
-| sa-east-1         | ami-0d4e5bab166565154 | ami-0c0c6c36a346c3479 | ami-0ec70d173842069f2
-| us-east-1         | ami-01ac3f142160a3c48 | ami-0ea0827d864149216 | ami-077d3ff2a22f3f2a9
-| us-east-2         | ami-0bda7cda6af79b8c8 | ami-072ca01c3acbb1a84 | ami-0342c2e4f4e0da7a6
-| us-west-1         | ami-02b6fd32597e8ed56 | ami-0a510c46c7de41609 | ami-0ab763155b00e1cc2
-| us-west-2         | ami-01a8196dc9db1ae8e | ami-06f298aa23293d637 | ami-0efce9815a0be2aca
+| ap-northeast-1    | ami-01d7bba5d66c4948b | ami-0ffaaa96e07342565 | ami-0b201a07cfb433128
+| ap-northeast-2    | ami-0398515170df0f1a8 | ami-0fb4fbd0af834951e | ami-003e2a20033b543ab
+| ap-south-1        | ami-09ca8858947295c61 | ami-01aec12f54b2bdd12 | ami-0cdf48bbc42ece875
+| ap-southeast-1    | ami-0a4e497f6b6a69166 | ami-03c9b64e48d5bfc72 | ami-056400d1161a82720
+| ap-southeast-2    | ami-0e576a2c227e46dea | ami-0feceac18743f8212 | ami-067ce1df14d6dd691
+| ca-central-1      | ami-0e9594ccf149f025e | ami-0c9e2a8dd86a4f434 | ami-01746d83094dc05f3
+| eu-central-1      | ami-00141fb323ec7fe28 | ami-0c1fdf4dc14e4ac8a | ami-0862b8bcdbcfe843f
+| eu-west-1         | ami-0ea3418a953a2a168 | ami-0c5e9740c996bff07 | ami-04f38203eb1cd0b75
+| eu-west-2         | ami-07f8e4e8b7dfeae5e | ami-075dd0cab665af500 | ami-0d816ee33b28fa317
+| sa-east-1         | ami-02c0756299e7d363d | ami-01570a0fa2c017c62 | ami-047505112e6b9c455
+| us-east-1         | ami-040292b66fd72efa0 | ami-059fc2cd4bd50079a | ami-09c831848aac6d52f
+| us-east-2         | ami-0c26c01b7f1274d14 | ami-0ae8b89a3664ba01d | ami-051898d5aae4c6094
+| us-west-1         | ami-0b34d437c14f6f4e9 | ami-0ed3a3c1edbe302d0 | ami-0b52de6bcaaaa2036
+| us-west-2         | ami-092e8c79ee298da34 | ami-03835b610c7bac652 | ami-0f271b1d79a2755c6
 
 The software stack installed:
 
@@ -110,17 +110,17 @@ For OutBound you can leave the default to allow everything out.
 ## 3. Choose AMI
 
 In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
-In the search bar enter `snowplow-mini-0.6.1` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.6.2` to find the needed AMI and then select it.
 
 <a name="instance-type">
 
 ## 4. Choose Instance Type
 
-`0.6.1` AMI names expilicitly specifies which instance type to use.
+`0.6.2` AMI names expilicitly specifies which instance type to use.
 
-`0.6.1-large` needs `t2.large`
-`0.6.1-xlarge` needs `t2.xlarge`
-`0.6.1-xxlarge` needs `t2.2xlarge`
+`0.6.2-large` needs `t2.large`
+`0.6.2-xlarge` needs `t2.xlarge`
+`0.6.2-xxlarge` needs `t2.2xlarge`
 
 <a name="instance-config">
 

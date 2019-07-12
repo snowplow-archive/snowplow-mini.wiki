@@ -2,7 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.6.1 of Snowplow Mini Setup Guide for Google Cloud Platform.
+This page refers to version 0.6.2 of Snowplow Mini Setup Guide for Google Cloud Platform.
 
 If you want to learn about Snowplow Mini setup on AWS, visit [[Setup-guide-AWS]].
 
@@ -73,7 +73,7 @@ Note that `imported-sp-mini` is a name of your choice for destination image and 
 
 | L / 2 vCPUs    | XL / 4 vCPUs  | XXL / 8 vCPUs
 |:-------------:| :-----:| :---: |
-| https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-1-large-1561974558.tar.gz      | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-1-xlarge-1561975983.tar.gz | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-1-xxlarge-1561976152.tar.gz |
+| https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-2-large-1562929733.tar.gz      | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-2-xlarge-1562930646.tar.gz | https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-2-xxlarge-1562931663.tar.gz |
 
 
 You can find more about `gcloud compute images create` command [here][gcloud-create] for additional parameters.
@@ -125,9 +125,9 @@ Do you have any issues with setup on GCP? Reach us at [gitter channel][gitter].
 [security-group-setup]: img-v0.4.0/security-groups-setup.png
 [configure-instance]: img-v0.4.0/configure-instance.png
 
-[large]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-1-large-1561974558.tar.gz
-[xlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-1-xlarge-1561975983.tar.gz
-[xxlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-1-xxlarge-1561976152.tar.gz
+[large]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-2-large-1562929733.tar.gz
+[xlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-2-xlarge-1562930646.tar.gz
+[xxlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-6-2-xxlarge-1562931663.tar.gz
 
 [create-instance]: img-v0.6.0/create-instance.png
 [create-instance-2]: img-v0.6.0/create-instance-2.png
