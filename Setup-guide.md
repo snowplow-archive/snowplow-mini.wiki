@@ -2,9 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.6.1 of Snowplow Mini.
-
-You can setup Snowplow Mini either on AWS or GCP.
+You can setup Snowplow Mini on both AWS and GCP.
 
 Go to [[Setup-guide-AWS]] to check AWS Setup Guide.
 
