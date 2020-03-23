@@ -2,7 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.7.0 of Snowplow Mini Setup Guide for Google Cloud Platform.
+This page refers to version 0.8.0 of Snowplow Mini Setup Guide for Google Cloud Platform.
 
 If you want to learn about Snowplow Mini setup on AWS, visit [[Setup-guide-AWS]].
 
@@ -31,10 +31,10 @@ Snowplow Mini is, in essence, the Snowplow real time stack inside of a single im
 
 The software stack installed:
 
-* Snowplow Stream Collector NSQ 0.13.0
-* Snowplow Stream Enrich NSQ 0.21.0
-* Snowplow Elasticsearch Loader 0.10.2
-* Snowplow Iglu Server 0.3.0
+* Snowplow Stream Collector NSQ 1.0.0
+* Snowplow Stream Enrich NSQ 1.0.0
+* Snowplow Elasticsearch Loader 0.12.0
+* Snowplow Iglu Server 0.6.1
 * Elasticsearch-OSS 6.3.1
 * Kibana-OSS 6.3.1
 * Postgresql 9.5
@@ -125,9 +125,9 @@ Do you have any issues with setup on GCP? Reach us at [gitter channel][gitter].
 [security-group-setup]: img-v0.4.0/security-groups-setup.png
 [configure-instance]: img-v0.4.0/configure-instance.png
 
-[large]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-7-0-large-1579519439.tar.gz
-[xlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-7-0-xlarge-1579518985.tar.gz
-[xxlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-7-0-xxlarge-1579520253.tar.gz
+[large]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-8-0-large-1584961416.tar.gz
+[xlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-8-0-xlarge-1584961532.tar.gz
+[xxlarge]: https://storage.googleapis.com/snowplow-mini/snowplow-mini-0-8-0-xxlarge-1584962330.tar.gz
 
 [create-instance]: img-v0.6.0/create-instance.png
 [create-instance-2]: img-v0.6.0/create-instance-2.png

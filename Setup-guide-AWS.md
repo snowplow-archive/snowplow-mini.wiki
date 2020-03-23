@@ -2,7 +2,7 @@
 
 # Setting up a Snowplow Mini instance
 
-This page refers to version 0.7.0 of Snowplow Mini Setup Guide for Amazon Web Services.
+This page refers to version 0.8.0 of Snowplow Mini Setup Guide for Amazon Web Services.
 
 If you want to learn about Snowplow Mini setup on GCP, visit [[Setup-guide-GCP]].
 
@@ -50,27 +50,27 @@ This service is available as an EC2 image within the AWS Community AMIs in the f
 
 |                   |   large / t2.large    |   xlarge / t2.xlarge  |  xxlarge / t2.xxlarge
 | ----------------- |:---------------------:| :--------------------:| :------------------: |
-| ap-northeast-1    | ami-07aedde9dbeefb9a7 | ami-0b72120a9d7bbb413 | ami-0adf90839e6330282
-| ap-northeast-2    | ami-0648f9de8fc7c78c0 | ami-029c44a306e4098fc | ami-06d7cd7be93da12a4
-| ap-south-1        | ami-08cf21ce174d481c9 | ami-081c0565fc4431330 | ami-094cd27ae29e63a52
-| ap-southeast-1    | ami-0f41618d3d5769b30 | ami-08064df67208222b1 | ami-083140bf1b3584f11
-| ap-southeast-2    | ami-0c74122ff324fa86e | ami-0383b75aca7cbc4ae | ami-011ec488c547c2543
-| ca-central-1      | ami-07b9f435caccbad41 | ami-0c61087ae21a3ad3e | ami-04c34d1c0a1628430
-| eu-central-1      | ami-0b63b27aed541dcc0 | ami-088c1e179abfbeddd | ami-00642a95f4cb99eca
-| eu-west-1         | ami-04b2fa5cd2e5ad577 | ami-0efecda7f499952a2 | ami-0a19683c4c8ac6803
-| eu-west-2         | ami-0f88606f10c70fc1f | ami-0d3d471a4862d6c74 | ami-0da86d131f1c64207
-| sa-east-1         | ami-06e2d15f306ca7045 | ami-011309eabdd743130 | ami-0da86d131f1c64207
-| us-east-1         | ami-0d453aaffc4bdcae9 | ami-01e8ab8ef11662b13 | ami-0da86d131f1c64207
-| us-east-2         | ami-08e5a952a8acddf46 | ami-0a42fe0b03531cb00 | ami-0da86d131f1c64207
-| us-west-1         | ami-0893ac7704f84584b | ami-0d907127224d69125 | ami-0da86d131f1c64207
-| us-west-2         | ami-0328c13766c13d1f1 | ami-09f24411724187566 | ami-0da86d131f1c64207
+| ap-northeast-1    | ami-07c0bffa4c3fb9bbf | ami-05f5c8a62c3f02985 | ami-0df9563f5866aa273
+| ap-northeast-2    | ami-0b255ea2cd6d920c6 | ami-09495f42b685ca3d5 | ami-0ddad461c211a0583
+| ap-south-1        | ami-0b2678abdbb8236c9 | ami-0c4ebc02e18aa3853 | ami-01b7f19d176b93332
+| ap-southeast-1    | ami-0ae68bf3c31f274dc | ami-0ba5ecedd1c184bbe | ami-032f7b6ac10b3364c
+| ap-southeast-2    | ami-01ee98bf6ceb6a535 | ami-00acfa0af6bb536e4 | ami-08900acd0362ff596
+| ca-central-1      | ami-06a0fabeb5122703a | ami-06920970e1ce04eea | ami-04a81a31c0dfcb73d
+| eu-central-1      | ami-091a8bf03f4e5b0b6 | ami-08921229bcad94e7b | ami-0184fcefb1c17aaab
+| eu-west-1         | ami-08c04f28792e92c53 | ami-026c45f41b38eb905 | ami-02d5feffe753f72ed
+| eu-west-2         | ami-0edff86b9f02beb57 | ami-06183aa108f08497f | ami-0d3ab77d06437f29b
+| sa-east-1         | ami-0509d04dfa4433147 | ami-0881e0490eb01fdf4 | ami-0c55b5a497eacb635
+| us-east-1         | ami-0c6dead97ee62be74 | ami-0d6a94a6f5d9a421f | ami-0cf0138d9e7b884a7
+| us-east-2         | ami-01fa5d9d6b3c126bd | ami-00742facfe656fa6c | ami-07fffab9bb4ded439
+| us-west-1         | ami-012e2479c6d2e07ad | ami-06d2e1ccddc0be513 | ami-0e13f83e3369c07c5
+| us-west-2         | ami-09532b20927102f11 | ami-09d26423ea3c98d24 | ami-0399692a82ff53f56
 
 The software stack installed:
 
-* Snowplow Stream Collector NSQ 0.13.0
-* Snowplow Stream Enrich NSQ 0.21.0
-* Snowplow Elasticsearch Loader 0.10.2
-* Snowplow Iglu Server 0.3.0
+* Snowplow Stream Collector NSQ 1.0.0
+* Snowplow Stream Enrich NSQ 1.0.0
+* Snowplow Elasticsearch Loader 0.12.0
+* Snowplow Iglu Server 0.6.1
 * Elasticsearch-OSS 6.3.1
 * Kibana-OSS 6.3.1
 * Postgresql 9.5
@@ -110,17 +110,17 @@ For OutBound you can leave the default to allow everything out.
 ## 3. Choose AMI
 
 In the EC2 Console UI select the `Launch Instance` button then select the `Community AMIs` button.
-In the search bar enter `snowplow-mini-0.7.0` to find the needed AMI and then select it.
+In the search bar enter `snowplow-mini-0.8.0` to find the needed AMI and then select it.
 
 <a name="instance-type">
 
 ## 4. Choose Instance Type
 
-`0.7.0` AMI names expilicitly specifies which instance type to use.
+`0.8.0` AMI names expilicitly specifies which instance type to use.
 
-`0.7.0-large` needs `t2.large`
-`0.7.0-xlarge` needs `t2.xlarge`
-`0.7.0-xxlarge` needs `t2.2xlarge`
+`0.8.0-large` needs `t2.large`
+`0.8.0-xlarge` needs `t2.xlarge`
+`0.8.0-xxlarge` needs `t2.2xlarge`
 
 <a name="instance-config">
 
